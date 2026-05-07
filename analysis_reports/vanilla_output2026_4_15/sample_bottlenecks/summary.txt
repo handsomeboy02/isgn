@@ -1,0 +1,42 @@
+Vanilla checkpoint sample-level bottleneck summary
+
+Important note:
+- Direct evaluation of the current best_model.pt does not match the archived metrics_log.txt summary in this directory.
+- The checkpoint in this folder appears to be a later or different state than the run that produced the earlier aggregate log metrics.
+
+Valid split (1000 samples):
+- MAE: 467.1432
+- RMSE: 811.3492
+- Pearson r: -0.0805
+- Target std: 1.8470
+- Prediction std: 715.7804
+- Prediction std / target std: 387.5470
+- Top error correlations:
+  - esm_mean_abs: 0.999999
+  - esm_corr_mean: 0.913166
+  - final_aff_mean: 0.913136
+  - esm_ratio: 0.619970
+  - base_ratio: -0.616983
+  - esm_hit: 0.588363
+
+Test2013 split (107 samples):
+- MAE: 657.2796
+- RMSE: 945.9918
+- Pearson r: -0.0399
+- Target std: 2.3331
+- Prediction std: 828.3377
+- Prediction std / target std: 355.0444
+- Top error correlations:
+  - esm_mean_abs: 0.999997
+  - squared_err: 0.938906
+  - signed_err: 0.865529
+  - pred: 0.865521
+  - final_aff_mean: 0.865521
+  - esm_corr_mean: 0.865481
+  - ligand_atom_count: 0.549862
+  - esm_ratio: 0.404746
+
+Interpretation:
+- The failure mode is dominated by the ESM correction path, not by pocket size or ligand complexity.
+- The correction branch is contributing almost all of the output magnitude on the worst samples.
+- On OOD data, ligand_atom_count starts to matter more, but still sits below the ESM branch effect.

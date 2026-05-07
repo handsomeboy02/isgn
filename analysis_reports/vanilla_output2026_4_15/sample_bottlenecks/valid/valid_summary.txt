@@ -1,0 +1,33 @@
+expected_samples: 1000
+collected_samples: 1000
+skipped_samples: 0
+mae: 467.143172
+rmse: 811.349249
+pearson_r: -0.080465
+spearman_r: 0.081853
+target_mean: 6.379820
+target_std: 1.846951
+pred_mean: 388.796305
+pred_std: 715.780434
+pred_std_over_target_std: 387.547036
+signed_err_mean: 382.416485
+signed_err_median: 1.448943
+abs_err_mean: 467.143172
+abs_err_median: 179.182012
+over_predict_frac: 0.653000
+under_predict_frac: 0.347000
+pred_min: -963.829407
+pred_max: 3300.097656
+target_min: 1.000000
+target_max: 12.000000
+top_abs_err_correlations:
+  esm_mean_abs: 0.999999
+  squared_err: 0.934809
+  signed_err: 0.913184
+  esm_corr_mean: 0.913166
+  final_aff_mean: 0.913136
+  pred: 0.913136
+  esm_ratio: 0.619970
+  base_ratio: -0.616983
+  esm_hit: 0.588363
+  corr_ratio: -0.413853

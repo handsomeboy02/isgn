@@ -1,0 +1,33 @@
+expected_samples: 1000
+collected_samples: 2
+skipped_samples: 0
+mae: 0.919939
+rmse: 1.074473
+pearson_r: 1.000000
+spearman_r: 1.000000
+target_mean: 3.385000
+target_std: 0.106066
+pred_mean: 4.304939
+pred_std: 0.891182
+pred_std_over_target_std: 8.402142
+signed_err_mean: 0.919939
+signed_err_median: 0.919939
+abs_err_mean: 0.919939
+abs_err_median: 0.919939
+over_predict_frac: 1.000000
+under_predict_frac: 0.000000
+pred_min: 3.674778
+pred_max: 4.935100
+target_min: 3.310000
+target_max: 3.460000
+top_abs_err_correlations:
+  squared_err: 1.000000
+  target: 1.000000
+  corr_ratio: -1.000000
+  gate_p50: -1.000000
+  gate_p10: -1.000000
+  gate_std: 1.000000
+  gate_mean: -1.000000
+  final_aff_mean: 1.000000
+  delta_corr_mean: 1.000000
+  mfe_emb_norm_mean: -1.000000

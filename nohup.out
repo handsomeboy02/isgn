@@ -1,0 +1,2500 @@
+SEED_CONFIG: base_seed= 100 deterministic= False rank= 0 world_size= 1
+=== CUDA / GPU（本进程） ===
+CUDA_VISIBLE_DEVICES = 2
+torch.cuda.device_count() = 1
+  logical cuda:0  NVIDIA GeForce RTX 3090
+cuda 试分配: OK
+csv train: /mnt/nas/wbw/talpha_ehign_preprocess/cluster_split/random_train.csv
+csv valid: /mnt/nas/wbw/talpha_ehign_preprocess/cluster_split/random_valid.csv
+csv test: /mnt/nas/wbw/talpha_ehign_preprocess/cluster_split/random_valid.csv
+cache_dir train: /mnt/nas/wbw/talpha_ehign_preprocess/pt/random_train_cache
+cache_dir valid: /mnt/nas/wbw/talpha_ehign_preprocess/pt/random_valid_cache
+cache_dir test: /mnt/nas/wbw/talpha_ehign_preprocess/pt/random_valid_cache
+TRAIN_ENV snapshot: FUSION_FREEZE_DMASIF= 0 CUDA_LAUNCH_BLOCKING= None FUSION_BATCH_SIZE= 24 DMASIF_CAP_SURFACE_POINTS= None DMASIF_CAP_ATOM_POINTS= None FUSION_DMASIF_BACKWARD_PROBE= None
+BATCH_CONFIG: global_batch_size= 24 per_rank_batch_size= 24 world_size= 1 rank= 0 local_rank= 0
+loading train data
+CACHE_ALIGN train: 11773 *.pt under /mnt/nas/wbw/talpha_ehign_preprocess/pt/random_train_cache; first 8000 CSV pdbids → 8000 matched, 0 missing
+CACHE_ALIGN valid: 1309 *.pt under /mnt/nas/wbw/talpha_ehign_preprocess/pt/random_valid_cache; first 1309 CSV pdbids → 1309 matched, 0 missing
+⚠️ No MFE checkpoint provided. Initializing MFE from scratch (Random weights).
+Total params:     7,328,039 (7.328 M)
+Trainable params: 7,328,039 (7.328 M)
+Frozen params:    0 (0.000 M)
+SEED_CONFIG: FUSION_SEED= 100 FUSION_DETERMINISTIC= 0 base_seed= 100 train_seed= 100 rank= 0 local_rank= 0 world_size= 1
+📝 Logging to: /home/wbw/isgn/.fusion/runs/expF_gpu2_lr1e4_bs24_ep20_20260430/expF_gpu2_lr1e4_bs24_ep20_20260430.log
+📁 Output directory: /home/wbw/isgn/.fusion/runs/expF_gpu2_lr1e4_bs24_ep20_20260430
+start training
+wandb: [wandb.login()] Loaded credentials for https://api.wandb.ai from /home/wbw/.netrc.
+wandb: Currently logged in as: wbw2710373515 (wbw2710373515-) to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: setting up run 7fz7tv8f
+wandb: Tracking run with wandb version 0.24.2
+wandb: Run data is saved locally in /home/data/wbw/isgn/wandb/run-20260501_064448-7fz7tv8f
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run dutiful-night-3
+wandb:  View project at https://wandb.ai/wbw2710373515-/DTI_surface_kube
+wandb:  View run at https://wandb.ai/wbw2710373515-/DTI_surface_kube/runs/7fz7tv8f
+RESUME_MODE=resume checkpoint= /home/wbw/isgn/.fusion/runs/expF_gpu2_lr1e4_bs24_ep20_20260430/last_checkpoint.pt start_epoch= 20 best_rmse= 1.335051263441181 best_mae= 1.0233564243642677 best_pr= 0.7347348443220737
+TRAIN_HPARAM: w_phys= 0.5 lr_ehign= 0.0001 lr_fusion= 0.0001 lr_mfe= 0.0001 freeze_mfe= False epochs= 300
+OPT_LR group[0]=0.0001
+OPT_LR group[1]=0.0001
+OPT_LR group[2]=0.0001
+epoch: 20  i 0  loss: 3.0653467178344727
+epoch: 20  i 50  loss: 2.666317939758301
+epoch: 20  i 100  loss: 3.5704922676086426
+epoch: 20  i 150  loss: 2.352872371673584
+epoch: 20  i 200  loss: 2.9297051429748535
+epoch: 20  i 250  loss: 2.0168256759643555
+epoch: 20  i 300  loss: 3.6983821392059326
+epoch: 20  i 350  loss: 3.1346070766448975
+epoch: 20  i 400  loss: 6.822460174560547
+epoch: 20  i 450  loss: 2.646757125854492
+epoch: 20  loss: 3.1898040771484375 | train_mae: 0.7772743802695047  train_rmse: 1.0032738180835736
+VAL_MONITOR base_mean_abs=6.358168 geo_mean_abs=0.793306 geo_ratio=0.110882 base_ratio=0.889125 ehign_norm=7.765588 emb_mfe_norm=3.191665 delta_gate_mean=0.052859 gate_phys_mean=0.468519 gate_biattn_mean=0.531463
+No improvement in 1 epochs
+epoch: 21  i 0  loss: 1.6868947744369507
+epoch: 21  i 50  loss: 2.590846538543701
+epoch: 21  i 100  loss: 2.931535005569458
+epoch: 21  i 150  loss: 4.06187629699707
+epoch: 21  i 200  loss: 3.150949478149414
+epoch: 21  i 250  loss: 3.01977801322937
+epoch: 21  i 300  loss: 2.9802093505859375
+epoch: 21  i 350  loss: 4.063405513763428
+epoch: 21  i 400  loss: 3.4102137088775635
+epoch: 21  i 450  loss: 3.269348382949829
+epoch: 21  loss: 3.1580357551574707
+VAL_MONITOR base_mean_abs=6.325355 geo_mean_abs=0.796378 geo_ratio=0.111617 base_ratio=0.888379 ehign_norm=7.625869 emb_mfe_norm=3.415081 delta_gate_mean=0.139435 gate_phys_mean=0.466499 gate_biattn_mean=0.533496
+No improvement in 2 epochs
+epoch: 22  i 0  loss: 2.084190845489502
+epoch: 22  i 50  loss: 4.504457950592041
+epoch: 22  i 100  loss: 3.8904504776000977
+epoch: 22  i 150  loss: 5.074237823486328
+epoch: 22  i 200  loss: 2.715076446533203
+epoch: 22  i 250  loss: 2.594320297241211
+epoch: 22  i 300  loss: 7.480938911437988
+epoch: 22  i 350  loss: 3.4747867584228516
+epoch: 22  i 400  loss: 3.1458277702331543
+epoch: 22  i 450  loss: 3.725576639175415
+epoch: 22  loss: 3.0822222232818604
+VAL_MONITOR base_mean_abs=6.577699 geo_mean_abs=0.733274 geo_ratio=0.100482 base_ratio=0.899494 ehign_norm=7.593335 emb_mfe_norm=3.256924 delta_gate_mean=-0.007448 gate_phys_mean=0.461599 gate_biattn_mean=0.538423
+No improvement in 3 epochs
+epoch: 23  i 0  loss: 2.4666409492492676
+epoch: 23  i 50  loss: 3.983511447906494
+epoch: 23  i 100  loss: 3.2009057998657227
+epoch: 23  i 150  loss: 2.9146313667297363
+epoch: 23  i 200  loss: 3.2250356674194336
+epoch: 23  i 250  loss: 5.005020618438721
+epoch: 23  i 300  loss: 3.7904582023620605
+epoch: 23  i 350  loss: 3.8458757400512695
+epoch: 23  i 400  loss: 2.838942050933838
+epoch: 23  i 450  loss: 2.5678303241729736
+epoch: 23  loss: 3.005770206451416
+VAL_MONITOR base_mean_abs=6.390483 geo_mean_abs=0.730873 geo_ratio=0.102804 base_ratio=0.897177 ehign_norm=7.478575 emb_mfe_norm=3.515048 delta_gate_mean=0.071177 gate_phys_mean=0.464249 gate_biattn_mean=0.535787
+No improvement in 4 epochs
+epoch: 24  i 0  loss: 2.981367588043213
+epoch: 24  i 50  loss: 4.259250164031982
+epoch: 24  i 100  loss: 3.3860251903533936
+epoch: 24  i 150  loss: 2.3798635005950928
+epoch: 24  i 200  loss: 1.918774127960205
+epoch: 24  i 250  loss: 1.874739646911621
+epoch: 24  i 300  loss: 2.0676229000091553
+epoch: 24  i 350  loss: 2.8520140647888184
+epoch: 24  i 400  loss: 3.5851964950561523
+epoch: 24  i 450  loss: 2.7009358406066895
+epoch: 24  loss: 2.9607696533203125
+VAL_MONITOR base_mean_abs=6.530185 geo_mean_abs=0.811692 geo_ratio=0.110546 base_ratio=0.889480 ehign_norm=7.696369 emb_mfe_norm=3.349812 delta_gate_mean=0.150053 gate_phys_mean=0.458625 gate_biattn_mean=0.541371
+No improvement in 5 epochs
+epoch: 25  i 0  loss: 2.7051849365234375
+epoch: 25  i 50  loss: 3.4660305976867676
+epoch: 25  i 100  loss: 1.5697215795516968
+epoch: 25  i 150  loss: 3.1577253341674805
+epoch: 25  i 200  loss: 2.102903127670288
+epoch: 25  i 250  loss: 3.5767133235931396
+epoch: 25  i 300  loss: 2.7055482864379883
+epoch: 25  i 350  loss: 2.366102695465088
+epoch: 25  i 400  loss: 2.717257499694824
+epoch: 25  i 450  loss: 1.8985309600830078
+epoch: 25  loss: 2.849832534790039 | train_mae: 0.7214632102218616  train_rmse: 0.9339787710049416
+VAL_MONITOR base_mean_abs=6.583239 geo_mean_abs=0.804146 geo_ratio=0.109059 base_ratio=0.890962 ehign_norm=7.584648 emb_mfe_norm=3.460779 delta_gate_mean=0.061118 gate_phys_mean=0.451705 gate_biattn_mean=0.548331
+No improvement in 6 epochs
+epoch: 26  i 0  loss: 2.731902837753296
+epoch: 26  i 50  loss: 3.384862184524536
+epoch: 26  i 100  loss: 4.533377170562744
+epoch: 26  i 150  loss: 2.0645594596862793
+epoch: 26  i 200  loss: 2.2476916313171387
+epoch: 26  i 250  loss: 2.7178940773010254
+epoch: 26  i 300  loss: 2.7122771739959717
+epoch: 26  i 350  loss: 5.781211853027344
+epoch: 26  i 400  loss: 2.641796588897705
+epoch: 26  i 450  loss: 1.8834869861602783
+epoch: 26  loss: 2.778487205505371
+VAL_MONITOR base_mean_abs=6.279759 geo_mean_abs=0.799010 geo_ratio=0.112835 base_ratio=0.887172 ehign_norm=7.669508 emb_mfe_norm=3.305472 delta_gate_mean=0.100543 gate_phys_mean=0.453325 gate_biattn_mean=0.546689
+********save model*********
+epoch: 27  i 0  loss: 2.7995975017547607
+epoch: 27  i 50  loss: 2.7290728092193604
+epoch: 27  i 100  loss: 2.6865949630737305
+epoch: 27  i 150  loss: 3.5157060623168945
+epoch: 27  i 200  loss: 2.237534284591675
+epoch: 27  i 250  loss: 2.4726064205169678
+epoch: 27  i 300  loss: 3.39058780670166
+epoch: 27  i 350  loss: 3.2682347297668457
+epoch: 27  i 400  loss: 2.5379645824432373
+epoch: 27  i 450  loss: 2.174128532409668
+epoch: 27  loss: 2.71530818939209
+VAL_MONITOR base_mean_abs=6.555256 geo_mean_abs=0.721143 geo_ratio=0.099177 base_ratio=0.900870 ehign_norm=7.674708 emb_mfe_norm=3.323836 delta_gate_mean=0.063585 gate_phys_mean=0.455265 gate_biattn_mean=0.544709
+No improvement in 1 epochs
+epoch: 28  i 0  loss: 2.3669233322143555
+epoch: 28  i 50  loss: 3.0632667541503906
+epoch: 28  i 100  loss: 1.5219671726226807
+epoch: 28  i 150  loss: 1.811344861984253
+epoch: 28  i 200  loss: 1.8079174757003784
+epoch: 28  i 250  loss: 2.5626823902130127
+epoch: 28  i 300  loss: 2.7500462532043457
+epoch: 28  i 350  loss: 2.6689531803131104
+epoch: 28  i 400  loss: 4.454166412353516
+epoch: 28  i 450  loss: 3.7269363403320312
+epoch: 28  loss: 2.68817138671875
+VAL_MONITOR base_mean_abs=6.601349 geo_mean_abs=0.776301 geo_ratio=0.105306 base_ratio=0.894709 ehign_norm=7.737473 emb_mfe_norm=3.153166 delta_gate_mean=0.100040 gate_phys_mean=0.448779 gate_biattn_mean=0.551216
+No improvement in 2 epochs
+epoch: 29  i 0  loss: 2.8859341144561768
+epoch: 29  i 50  loss: 2.262608051300049
+epoch: 29  i 100  loss: 2.0566153526306152
+epoch: 29  i 150  loss: 2.71138334274292
+epoch: 29  i 200  loss: 3.338045597076416
+epoch: 29  i 250  loss: 2.3778228759765625
+epoch: 29  i 300  loss: 2.6396901607513428
+epoch: 29  i 350  loss: 2.3886823654174805
+epoch: 29  i 400  loss: 2.2595221996307373
+epoch: 29  i 450  loss: 2.581108331680298
+epoch: 29  loss: 2.6410374641418457
+VAL_MONITOR base_mean_abs=6.422514 geo_mean_abs=0.721937 geo_ratio=0.101094 base_ratio=0.898881 ehign_norm=7.650476 emb_mfe_norm=3.177632 delta_gate_mean=0.015398 gate_phys_mean=0.447736 gate_biattn_mean=0.552273
+No improvement in 3 epochs
+epoch: 30  i 0  loss: 2.9538497924804688
+epoch: 30  i 50  loss: 4.04150390625
+epoch: 30  i 100  loss: 2.4973626136779785
+epoch: 30  i 150  loss: 2.821094512939453
+epoch: 30  i 200  loss: 1.337640643119812
+epoch: 30  i 250  loss: 2.1341137886047363
+epoch: 30  i 300  loss: 2.3099441528320312
+epoch: 30  i 350  loss: 1.1590534448623657
+epoch: 30  i 400  loss: 2.8217005729675293
+epoch: 30  i 450  loss: 1.911306619644165
+epoch: 30  loss: 2.604135036468506 | train_mae: 0.67469100641961  train_rmse: 0.8771769662430606
+VAL_MONITOR base_mean_abs=6.230540 geo_mean_abs=0.775981 geo_ratio=0.110875 base_ratio=0.889151 ehign_norm=7.676549 emb_mfe_norm=3.305208 delta_gate_mean=0.156356 gate_phys_mean=0.446209 gate_biattn_mean=0.553809
+No improvement in 4 epochs
+epoch: 31  i 0  loss: 2.30722713470459
+epoch: 31  i 50  loss: 2.4561657905578613
+epoch: 31  i 100  loss: 1.6579599380493164
+epoch: 31  i 150  loss: 2.53456449508667
+epoch: 31  i 200  loss: 2.1888809204101562
+epoch: 31  i 250  loss: 2.494539737701416
+epoch: 31  i 300  loss: 3.0561420917510986
+epoch: 31  i 350  loss: 2.164600372314453
+epoch: 31  i 400  loss: 3.322169780731201
+epoch: 31  i 450  loss: 2.7281084060668945
+epoch: 31  loss: 2.482926607131958
+VAL_MONITOR base_mean_abs=6.355824 geo_mean_abs=0.756596 geo_ratio=0.106470 base_ratio=0.893564 ehign_norm=7.637697 emb_mfe_norm=3.177490 delta_gate_mean=0.107806 gate_phys_mean=0.447132 gate_biattn_mean=0.552868
+No improvement in 5 epochs
+epoch: 32  i 0  loss: 2.3116798400878906
+epoch: 32  i 50  loss: 2.5037126541137695
+epoch: 32  i 100  loss: 1.6782523393630981
+epoch: 32  i 150  loss: 2.382141590118408
+epoch: 32  i 200  loss: 3.2545831203460693
+epoch: 32  i 250  loss: 2.405207872390747
+epoch: 32  i 300  loss: 2.4411556720733643
+epoch: 32  i 350  loss: 1.6754581928253174
+epoch: 32  i 400  loss: 3.0296359062194824
+epoch: 32  i 450  loss: 4.219454765319824
+epoch: 32  loss: 2.472708225250244
+VAL_MONITOR base_mean_abs=6.485582 geo_mean_abs=0.752819 geo_ratio=0.104098 base_ratio=0.895872 ehign_norm=7.545711 emb_mfe_norm=3.243410 delta_gate_mean=0.058051 gate_phys_mean=0.446937 gate_biattn_mean=0.553036
+No improvement in 6 epochs
+epoch: 33  i 0  loss: 2.011369228363037
+epoch: 33  i 50  loss: 2.256758451461792
+epoch: 33  i 100  loss: 2.851287364959717
+epoch: 33  i 150  loss: 2.8173646926879883
+epoch: 33  i 200  loss: 1.9361696243286133
+epoch: 33  i 250  loss: 1.4718387126922607
+epoch: 33  i 300  loss: 2.1837706565856934
+epoch: 33  i 350  loss: 2.1061625480651855
+epoch: 33  i 400  loss: 2.842397689819336
+epoch: 33  i 450  loss: 3.0627493858337402
+epoch: 33  loss: 2.436075210571289
+VAL_MONITOR base_mean_abs=6.551918 geo_mean_abs=0.730686 geo_ratio=0.100507 base_ratio=0.899494 ehign_norm=7.536361 emb_mfe_norm=3.215626 delta_gate_mean=0.017761 gate_phys_mean=0.443794 gate_biattn_mean=0.556223
+No improvement in 7 epochs
+epoch: 34  i 0  loss: 1.5869673490524292
+epoch: 34  i 50  loss: 2.1469264030456543
+epoch: 34  i 100  loss: 2.139577865600586
+epoch: 34  i 150  loss: 1.2968530654907227
+epoch: 34  i 200  loss: 1.6079273223876953
+epoch: 34  i 250  loss: 2.164532423019409
+epoch: 34  i 300  loss: 1.4301284551620483
+epoch: 34  i 350  loss: 1.8897533416748047
+epoch: 34  i 400  loss: 1.8522132635116577
+epoch: 34  i 450  loss: 1.862412691116333
+epoch: 34  loss: 2.3218743801116943
+VAL_MONITOR base_mean_abs=6.473793 geo_mean_abs=0.752725 geo_ratio=0.104403 base_ratio=0.895552 ehign_norm=7.727967 emb_mfe_norm=3.617542 delta_gate_mean=-0.031144 gate_phys_mean=0.437411 gate_biattn_mean=0.562589
+No improvement in 8 epochs
+epoch: 35  i 0  loss: 3.979428768157959
+epoch: 35  i 50  loss: 2.2802562713623047
+epoch: 35  i 100  loss: 2.066371440887451
+epoch: 35  i 150  loss: 2.437140703201294
+epoch: 35  i 200  loss: 1.0793685913085938
+epoch: 35  i 250  loss: 1.9390506744384766
+epoch: 35  i 300  loss: 3.9839437007904053
+epoch: 35  i 350  loss: 2.5639827251434326
+epoch: 35  i 400  loss: 1.7998439073562622
+epoch: 35  i 450  loss: 2.6240885257720947
+epoch: 35  loss: 2.314882278442383 | train_mae: 0.6242021330157105  train_rmse: 0.8013401391816256
+VAL_MONITOR base_mean_abs=6.476776 geo_mean_abs=0.734735 geo_ratio=0.101975 base_ratio=0.898047 ehign_norm=7.614080 emb_mfe_norm=3.037848 delta_gate_mean=0.104498 gate_phys_mean=0.433612 gate_biattn_mean=0.566397
+OVERFITTING_WARNING gap_rmse= 0.577976309952433 gap_mae= 0.42833758548599754 gap_pr= 0.16859813971996274
+No improvement in 9 epochs
+epoch: 36  i 0  loss: 1.9375019073486328
+epoch: 36  i 50  loss: 2.5624189376831055
+epoch: 36  i 100  loss: 2.045255661010742
+epoch: 36  i 150  loss: 2.3416662216186523
+epoch: 36  i 200  loss: 2.517787218093872
+epoch: 36  i 250  loss: 1.7762484550476074
+epoch: 36  i 300  loss: 2.3928542137145996
+epoch: 36  i 350  loss: 1.7537646293640137
+epoch: 36  i 400  loss: 3.1837215423583984
+epoch: 36  i 450  loss: 1.922616720199585
+epoch: 36  loss: 2.20146107673645
+VAL_MONITOR base_mean_abs=6.459446 geo_mean_abs=0.722505 geo_ratio=0.100750 base_ratio=0.899263 ehign_norm=7.638138 emb_mfe_norm=3.034406 delta_gate_mean=0.102420 gate_phys_mean=0.434739 gate_biattn_mean=0.565261
+No improvement in 10 epochs
+epoch: 37  i 0  loss: 2.3541553020477295
+epoch: 37  i 50  loss: 1.552046298980713
+epoch: 37  i 100  loss: 1.4660565853118896
+epoch: 37  i 150  loss: 1.8663341999053955
+epoch: 37  i 200  loss: 3.0208892822265625
+epoch: 37  i 250  loss: 3.1534383296966553
+epoch: 37  i 300  loss: 2.4015471935272217
+epoch: 37  i 350  loss: 1.7014449834823608
+epoch: 37  i 400  loss: 1.984518051147461
+epoch: 37  i 450  loss: 1.4350719451904297
+epoch: 37  loss: 2.272054672241211
+VAL_MONITOR base_mean_abs=6.538139 geo_mean_abs=0.692973 geo_ratio=0.096089 base_ratio=0.903897 ehign_norm=7.613121 emb_mfe_norm=3.049588 delta_gate_mean=0.063100 gate_phys_mean=0.426438 gate_biattn_mean=0.573544
+No improvement in 11 epochs
+epoch: 38  i 0  loss: 2.5690042972564697
+epoch: 38  i 50  loss: 1.8382704257965088
+epoch: 38  i 100  loss: 1.5154967308044434
+epoch: 38  i 150  loss: 2.2365472316741943
+epoch: 38  i 200  loss: 1.7167069911956787
+epoch: 38  i 250  loss: 3.1442933082580566
+epoch: 38  i 300  loss: 1.901090383529663
+epoch: 38  i 350  loss: 2.290332794189453
+epoch: 38  i 400  loss: 1.740163803100586
+epoch: 38  i 450  loss: 2.1752781867980957
+epoch: 38  loss: 2.196481227874756
+VAL_MONITOR base_mean_abs=6.560440 geo_mean_abs=0.723349 geo_ratio=0.099506 base_ratio=0.900471 ehign_norm=7.614226 emb_mfe_norm=2.962953 delta_gate_mean=0.041164 gate_phys_mean=0.421733 gate_biattn_mean=0.578240
+No improvement in 12 epochs
+epoch: 39  i 0  loss: 2.1790542602539062
+epoch: 39  i 50  loss: 2.9592466354370117
+epoch: 39  i 100  loss: 1.7539587020874023
+epoch: 39  i 150  loss: 3.010962963104248
+epoch: 39  i 200  loss: 2.7771143913269043
+epoch: 39  i 250  loss: 2.3387644290924072
+epoch: 39  i 300  loss: 1.7048308849334717
+epoch: 39  i 350  loss: 2.2868905067443848
+epoch: 39  i 400  loss: 2.3031187057495117
+epoch: 39  i 450  loss: 1.9698400497436523
+epoch: 39  loss: 2.1560397148132324
+VAL_MONITOR base_mean_abs=6.448295 geo_mean_abs=0.670534 geo_ratio=0.094402 base_ratio=0.905602 ehign_norm=7.570564 emb_mfe_norm=3.007254 delta_gate_mean=0.046198 gate_phys_mean=0.416553 gate_biattn_mean=0.583434
+No improvement in 13 epochs
+epoch: 40  i 0  loss: 2.6761436462402344
+epoch: 40  i 50  loss: 2.22881817817688
+epoch: 40  i 100  loss: 1.293931245803833
+epoch: 40  i 150  loss: 2.3352813720703125
+epoch: 40  i 200  loss: 2.9911882877349854
+epoch: 40  i 250  loss: 2.0830297470092773
+epoch: 40  i 300  loss: 1.9964768886566162
+epoch: 40  i 350  loss: 3.499709367752075
+epoch: 40  i 400  loss: 1.6154844760894775
+epoch: 40  i 450  loss: 1.5817592144012451
+epoch: 40  loss: 2.105729103088379 | train_mae: 0.5670082097049474  train_rmse: 0.72142028103908
+VAL_MONITOR base_mean_abs=6.410298 geo_mean_abs=0.651021 geo_ratio=0.092512 base_ratio=0.907449 ehign_norm=7.759145 emb_mfe_norm=2.816476 delta_gate_mean=0.050355 gate_phys_mean=0.406658 gate_biattn_mean=0.593359
+OVERFITTING_WARNING gap_rmse= 0.5970438190629919 gap_mae= 0.4475093780462256 gap_pr= 0.18227747025608254
+No improvement in 14 epochs
+epoch: 41  i 0  loss: 1.4285383224487305
+epoch: 41  i 50  loss: 1.4870357513427734
+epoch: 41  i 100  loss: 2.0486435890197754
+epoch: 41  i 150  loss: 2.9216790199279785
+epoch: 41  i 200  loss: 1.618180751800537
+epoch: 41  i 250  loss: 1.9294319152832031
+epoch: 41  i 300  loss: 1.8054471015930176
+epoch: 41  i 350  loss: 2.2150163650512695
+epoch: 41  i 400  loss: 1.2295231819152832
+epoch: 41  i 450  loss: 2.295025587081909
+epoch: 41  loss: 1.9983618259429932
+VAL_MONITOR base_mean_abs=6.768253 geo_mean_abs=0.685316 geo_ratio=0.092195 base_ratio=0.907795 ehign_norm=7.652095 emb_mfe_norm=2.765199 delta_gate_mean=-0.072468 gate_phys_mean=0.397030 gate_biattn_mean=0.602992
+No improvement in 15 epochs
+epoch: 42  i 0  loss: 1.1814334392547607
+epoch: 42  i 50  loss: 1.73401939868927
+epoch: 42  i 100  loss: 3.9143457412719727
+epoch: 42  i 150  loss: 1.2093349695205688
+epoch: 42  i 200  loss: 1.428385853767395
+epoch: 42  i 250  loss: 1.2879167795181274
+epoch: 42  i 300  loss: 1.176462173461914
+epoch: 42  i 350  loss: 2.075042486190796
+epoch: 42  i 400  loss: 2.047668218612671
+epoch: 42  i 450  loss: 1.5333994626998901
+epoch: 42  loss: 1.935734748840332
+VAL_MONITOR base_mean_abs=6.471804 geo_mean_abs=0.697394 geo_ratio=0.097589 base_ratio=0.902397 ehign_norm=7.602470 emb_mfe_norm=2.777044 delta_gate_mean=0.074298 gate_phys_mean=0.394704 gate_biattn_mean=0.605291
+No improvement in 16 epochs
+epoch: 43  i 0  loss: 2.3119397163391113
+epoch: 43  i 50  loss: 1.4099736213684082
+epoch: 43  i 100  loss: 2.0567467212677
+epoch: 43  i 150  loss: 1.1821727752685547
+epoch: 43  i 200  loss: 2.068366765975952
+epoch: 43  i 250  loss: 1.1715590953826904
+epoch: 43  i 300  loss: 1.579199194908142
+epoch: 43  i 350  loss: 1.3105463981628418
+epoch: 43  i 400  loss: 2.0515050888061523
+epoch: 43  i 450  loss: 1.7641758918762207
+epoch: 43  loss: 1.7552480697631836
+VAL_MONITOR base_mean_abs=6.470597 geo_mean_abs=0.652410 geo_ratio=0.091820 base_ratio=0.908176 ehign_norm=7.733269 emb_mfe_norm=2.819336 delta_gate_mean=-0.003743 gate_phys_mean=0.390732 gate_biattn_mean=0.609251
+********save model*********
+epoch: 44  i 0  loss: 1.4013444185256958
+epoch: 44  i 50  loss: 0.981669008731842
+epoch: 44  i 100  loss: 1.7846133708953857
+epoch: 44  i 150  loss: 1.6750438213348389
+epoch: 44  i 200  loss: 1.8426942825317383
+epoch: 44  i 250  loss: 0.9815312623977661
+epoch: 44  i 300  loss: 1.598097801208496
+epoch: 44  i 350  loss: 3.2343878746032715
+epoch: 44  i 400  loss: 1.4352329969406128
+epoch: 44  i 450  loss: 1.0490909814834595
+epoch: 44  loss: 1.6569287776947021
+VAL_MONITOR base_mean_abs=6.397443 geo_mean_abs=0.609637 geo_ratio=0.087238 base_ratio=0.912766 ehign_norm=7.671358 emb_mfe_norm=2.786447 delta_gate_mean=-0.009591 gate_phys_mean=0.386652 gate_biattn_mean=0.613361
+********save model*********
+epoch: 45  i 0  loss: 1.2056628465652466
+epoch: 45  i 50  loss: 2.0754191875457764
+epoch: 45  i 100  loss: 1.2995517253875732
+epoch: 45  i 150  loss: 1.6447646617889404
+epoch: 45  i 200  loss: 1.175536036491394
+epoch: 45  i 250  loss: 1.0397346019744873
+epoch: 45  i 300  loss: 1.8226814270019531
+epoch: 45  i 350  loss: 1.7712475061416626
+epoch: 45  i 400  loss: 1.1052031517028809
+epoch: 45  i 450  loss: 1.6819677352905273
+epoch: 45  loss: 1.5811227560043335 | train_mae: 0.4352698039744987  train_rmse: 0.5527242547601228
+VAL_MONITOR base_mean_abs=6.567898 geo_mean_abs=0.581991 geo_ratio=0.081602 base_ratio=0.918404 ehign_norm=7.765952 emb_mfe_norm=2.780501 delta_gate_mean=-0.105053 gate_phys_mean=0.386919 gate_biattn_mean=0.613059
+OVERFITTING_WARNING gap_rmse= 0.7341549119683184 gap_mae= 0.5406722086453459 gap_pr= 0.2054803114738677
+No improvement in 1 epochs
+epoch: 46  i 0  loss: 1.2334507703781128
+epoch: 46  i 50  loss: 2.3416285514831543
+epoch: 46  i 100  loss: 1.7759679555892944
+epoch: 46  i 150  loss: 1.9647154808044434
+epoch: 46  i 200  loss: 2.6736087799072266
+epoch: 46  i 250  loss: 2.842670440673828
+epoch: 46  i 300  loss: 1.7798488140106201
+epoch: 46  i 350  loss: 2.059731960296631
+epoch: 46  i 400  loss: 1.0113790035247803
+epoch: 46  i 450  loss: 1.1722650527954102
+epoch: 46  loss: 1.5797278881072998
+VAL_MONITOR base_mean_abs=6.469460 geo_mean_abs=0.589111 geo_ratio=0.083666 base_ratio=0.916335 ehign_norm=7.740737 emb_mfe_norm=2.755385 delta_gate_mean=-0.021785 gate_phys_mean=0.382631 gate_biattn_mean=0.617383
+No improvement in 2 epochs
+epoch: 47  i 0  loss: 1.2180548906326294
+epoch: 47  i 50  loss: 1.4779011011123657
+epoch: 47  i 100  loss: 1.3753360509872437
+epoch: 47  i 150  loss: 1.5467698574066162
+epoch: 47  i 200  loss: 0.7939691543579102
+epoch: 47  i 250  loss: 2.636526584625244
+epoch: 47  i 300  loss: 1.3627479076385498
+epoch: 47  i 350  loss: 2.1867763996124268
+epoch: 47  i 400  loss: 1.7550207376480103
+epoch: 47  i 450  loss: 1.6614131927490234
+epoch: 47  loss: 1.5559747219085693
+VAL_MONITOR base_mean_abs=6.346449 geo_mean_abs=0.530447 geo_ratio=0.077380 base_ratio=0.922647 ehign_norm=7.834711 emb_mfe_norm=2.689384 delta_gate_mean=0.085787 gate_phys_mean=0.378391 gate_biattn_mean=0.621626
+********save model*********
+epoch: 48  i 0  loss: 1.851468801498413
+epoch: 48  i 50  loss: 1.4021137952804565
+epoch: 48  i 100  loss: 0.8609105348587036
+epoch: 48  i 150  loss: 1.900869369506836
+epoch: 48  i 200  loss: 1.9895435571670532
+epoch: 48  i 250  loss: 0.9333892464637756
+epoch: 48  i 300  loss: 1.1893508434295654
+epoch: 48  i 350  loss: 1.6923741102218628
+epoch: 48  i 400  loss: 0.9786333441734314
+epoch: 48  i 450  loss: 1.0140690803527832
+epoch: 48  loss: 1.5578352212905884
+VAL_MONITOR base_mean_abs=6.400852 geo_mean_abs=0.576873 geo_ratio=0.082922 base_ratio=0.917037 ehign_norm=7.775687 emb_mfe_norm=2.717180 delta_gate_mean=-0.050731 gate_phys_mean=0.373611 gate_biattn_mean=0.626420
+No improvement in 1 epochs
+epoch: 49  i 0  loss: 1.2929710149765015
+epoch: 49  i 50  loss: 0.8873966932296753
+epoch: 49  i 100  loss: 0.9151946902275085
+epoch: 49  i 150  loss: 1.3512965440750122
+epoch: 49  i 200  loss: 1.3477795124053955
+epoch: 49  i 250  loss: 3.266237258911133
+epoch: 49  i 300  loss: 1.7968134880065918
+epoch: 49  i 350  loss: 1.5857301950454712
+epoch: 49  i 400  loss: 1.5548927783966064
+epoch: 49  i 450  loss: 1.4423128366470337
+epoch: 49  loss: 1.5364999771118164
+VAL_MONITOR base_mean_abs=6.311506 geo_mean_abs=0.522150 geo_ratio=0.076666 base_ratio=0.923331 ehign_norm=7.725774 emb_mfe_norm=2.706335 delta_gate_mean=0.113454 gate_phys_mean=0.370605 gate_biattn_mean=0.629395
+********save model*********
+epoch: 50  i 0  loss: 1.5644394159317017
+epoch: 50  i 50  loss: 0.930631160736084
+epoch: 50  i 100  loss: 1.3401702642440796
+epoch: 50  i 150  loss: 1.5520083904266357
+epoch: 50  i 200  loss: 1.5302317142486572
+epoch: 50  i 250  loss: 1.3497295379638672
+epoch: 50  i 300  loss: 0.9942542314529419
+epoch: 50  i 350  loss: 1.8454381227493286
+epoch: 50  i 400  loss: 1.6902427673339844
+epoch: 50  i 450  loss: 3.215993642807007
+epoch: 50  loss: 1.4925826787948608 | train_mae: 0.4241121056736732  train_rmse: 0.5388257028709312
+VAL_MONITOR base_mean_abs=6.387500 geo_mean_abs=0.536426 geo_ratio=0.077752 base_ratio=0.922283 ehign_norm=7.842958 emb_mfe_norm=2.669539 delta_gate_mean=-0.002924 gate_phys_mean=0.365816 gate_biattn_mean=0.634180
+OVERFITTING_WARNING gap_rmse= 0.7512686461083785 gap_mae= 0.553065732621046 gap_pr= 0.21753714044729655
+No improvement in 1 epochs
+epoch: 51  i 0  loss: 1.5822787284851074
+epoch: 51  i 50  loss: 1.2373982667922974
+epoch: 51  i 100  loss: 1.1572099924087524
+epoch: 51  i 150  loss: 1.547727346420288
+epoch: 51  i 200  loss: 1.151323914527893
+epoch: 51  i 250  loss: 1.46763277053833
+epoch: 51  i 300  loss: 2.113255023956299
+epoch: 51  i 350  loss: 1.3095437288284302
+epoch: 51  i 400  loss: 1.3521085977554321
+epoch: 51  i 450  loss: 1.5306098461151123
+epoch: 51  loss: 1.4844881296157837
+VAL_MONITOR base_mean_abs=6.447017 geo_mean_abs=0.538907 geo_ratio=0.077425 base_ratio=0.922576 ehign_norm=7.772072 emb_mfe_norm=2.739780 delta_gate_mean=-0.017750 gate_phys_mean=0.357968 gate_biattn_mean=0.641992
+No improvement in 2 epochs
+epoch: 52  i 0  loss: 1.3030537366867065
+epoch: 52  i 50  loss: 1.9889066219329834
+epoch: 52  i 100  loss: 1.5646097660064697
+epoch: 52  i 150  loss: 0.8324482440948486
+epoch: 52  i 200  loss: 1.6275198459625244
+epoch: 52  i 250  loss: 0.9717674255371094
+epoch: 52  i 300  loss: 1.3826947212219238
+epoch: 52  i 350  loss: 1.18285071849823
+epoch: 52  i 400  loss: 2.6698215007781982
+epoch: 52  i 450  loss: 1.1825401782989502
+epoch: 52  loss: 1.462646722793579
+VAL_MONITOR base_mean_abs=6.375639 geo_mean_abs=0.516180 geo_ratio=0.075110 base_ratio=0.924902 ehign_norm=7.843450 emb_mfe_norm=2.777605 delta_gate_mean=-0.015195 gate_phys_mean=0.361528 gate_biattn_mean=0.638485
+No improvement in 3 epochs
+epoch: 53  i 0  loss: 1.4364434480667114
+epoch: 53  i 50  loss: 1.6126298904418945
+epoch: 53  i 100  loss: 1.2478320598602295
+epoch: 53  i 150  loss: 1.4178085327148438
+epoch: 53  i 200  loss: 1.1029072999954224
+epoch: 53  i 250  loss: 1.9712275266647339
+epoch: 53  i 300  loss: 1.7613658905029297
+epoch: 53  i 350  loss: 1.3364158868789673
+epoch: 53  i 400  loss: 1.093193769454956
+epoch: 53  i 450  loss: 1.3079853057861328
+epoch: 53  loss: 1.4094078540802002
+VAL_MONITOR base_mean_abs=6.378338 geo_mean_abs=0.546640 geo_ratio=0.079156 base_ratio=0.920845 ehign_norm=7.864916 emb_mfe_norm=2.764447 delta_gate_mean=0.004867 gate_phys_mean=0.356809 gate_biattn_mean=0.643164
+No improvement in 4 epochs
+epoch: 54  i 0  loss: 1.5713862180709839
+epoch: 54  i 50  loss: 1.2291178703308105
+epoch: 54  i 100  loss: 1.9599612951278687
+epoch: 54  i 150  loss: 1.9405453205108643
+epoch: 54  i 200  loss: 1.0885248184204102
+epoch: 54  i 250  loss: 1.4959118366241455
+epoch: 54  i 300  loss: 1.0606544017791748
+epoch: 54  i 350  loss: 1.389809012413025
+epoch: 54  i 400  loss: 1.527864933013916
+epoch: 54  i 450  loss: 1.2391102313995361
+epoch: 54  loss: 1.4325931072235107
+VAL_MONITOR base_mean_abs=6.370384 geo_mean_abs=0.511932 geo_ratio=0.074619 base_ratio=0.925373 ehign_norm=7.961022 emb_mfe_norm=2.741466 delta_gate_mean=-0.002117 gate_phys_mean=0.354377 gate_biattn_mean=0.645623
+No improvement in 5 epochs
+epoch: 55  i 0  loss: 1.312520980834961
+epoch: 55  i 50  loss: 0.8940742015838623
+epoch: 55  i 100  loss: 1.4710910320281982
+epoch: 55  i 150  loss: 3.106673002243042
+epoch: 55  i 200  loss: 1.6691069602966309
+epoch: 55  i 250  loss: 0.9390530586242676
+epoch: 55  i 300  loss: 0.8964191675186157
+epoch: 55  i 350  loss: 1.1342964172363281
+epoch: 55  i 400  loss: 1.5475741624832153
+epoch: 55  i 450  loss: 0.9807567000389099
+epoch: 55  loss: 1.3787741661071777 | train_mae: 0.40320940835743535  train_rmse: 0.5097888150188133
+VAL_MONITOR base_mean_abs=6.197301 geo_mean_abs=0.509712 geo_ratio=0.076258 base_ratio=0.923722 ehign_norm=7.984910 emb_mfe_norm=2.648632 delta_gate_mean=0.097181 gate_phys_mean=0.350977 gate_biattn_mean=0.649015
+OVERFITTING_WARNING gap_rmse= 0.7524673936846317 gap_mae= 0.5560219662642292 gap_pr= 0.21445951191907797
+No improvement in 6 epochs
+epoch: 56  i 0  loss: 1.2874252796173096
+epoch: 56  i 50  loss: 2.8206000328063965
+epoch: 56  i 100  loss: 1.2972595691680908
+epoch: 56  i 150  loss: 0.870734691619873
+epoch: 56  i 200  loss: 1.4735567569732666
+epoch: 56  i 250  loss: 0.9783544540405273
+epoch: 56  i 300  loss: 1.47733736038208
+epoch: 56  i 350  loss: 1.5506396293640137
+epoch: 56  i 400  loss: 1.128544569015503
+epoch: 56  i 450  loss: 0.9338170289993286
+epoch: 56  loss: 1.3980478048324585
+VAL_MONITOR base_mean_abs=6.523438 geo_mean_abs=0.480677 geo_ratio=0.068807 base_ratio=0.931206 ehign_norm=7.843736 emb_mfe_norm=2.720941 delta_gate_mean=-0.039407 gate_phys_mean=0.354909 gate_biattn_mean=0.645091
+No improvement in 7 epochs
+epoch: 57  i 0  loss: 1.7937381267547607
+epoch: 57  i 50  loss: 1.1469553709030151
+epoch: 57  i 100  loss: 1.4032528400421143
+epoch: 57  i 150  loss: 0.9381483197212219
+epoch: 57  i 200  loss: 2.432435989379883
+epoch: 57  i 250  loss: 1.0351930856704712
+epoch: 57  i 300  loss: 1.0107096433639526
+epoch: 57  i 350  loss: 1.0411159992218018
+epoch: 57  i 400  loss: 0.9482355713844299
+epoch: 57  i 450  loss: 1.5393396615982056
+epoch: 57  loss: 1.3635765314102173
+VAL_MONITOR base_mean_abs=6.570028 geo_mean_abs=0.488188 geo_ratio=0.069436 base_ratio=0.930558 ehign_norm=7.922225 emb_mfe_norm=2.621739 delta_gate_mean=-0.019701 gate_phys_mean=0.347909 gate_biattn_mean=0.652095
+No improvement in 8 epochs
+epoch: 58  i 0  loss: 1.3951969146728516
+epoch: 58  i 50  loss: 1.1086302995681763
+epoch: 58  i 100  loss: 1.5602985620498657
+epoch: 58  i 150  loss: 1.3160122632980347
+epoch: 58  i 200  loss: 1.036167860031128
+epoch: 58  i 250  loss: 1.0285084247589111
+epoch: 58  i 300  loss: 1.1515847444534302
+epoch: 58  i 350  loss: 1.5075613260269165
+epoch: 58  i 400  loss: 1.375930666923523
+epoch: 58  i 450  loss: 1.079993486404419
+epoch: 58  loss: 1.3494325876235962
+VAL_MONITOR base_mean_abs=6.600710 geo_mean_abs=0.479905 geo_ratio=0.067974 base_ratio=0.932049 ehign_norm=7.899409 emb_mfe_norm=2.658684 delta_gate_mean=-0.064213 gate_phys_mean=0.346737 gate_biattn_mean=0.653223
+No improvement in 9 epochs
+epoch: 59  i 0  loss: 1.2423385381698608
+epoch: 59  i 50  loss: 1.0944128036499023
+epoch: 59  i 100  loss: 1.1667859554290771
+epoch: 59  i 150  loss: 1.4202954769134521
+epoch: 59  i 200  loss: 0.9724308252334595
+epoch: 59  i 250  loss: 1.0954276323318481
+epoch: 59  i 300  loss: 1.2979421615600586
+epoch: 59  i 350  loss: 1.0437836647033691
+epoch: 59  i 400  loss: 1.5379585027694702
+epoch: 59  i 450  loss: 1.3966906070709229
+epoch: 59  loss: 1.342680811882019
+VAL_MONITOR base_mean_abs=6.373082 geo_mean_abs=0.477188 geo_ratio=0.069939 base_ratio=0.930069 ehign_norm=7.975087 emb_mfe_norm=2.750680 delta_gate_mean=0.001139 gate_phys_mean=0.343812 gate_biattn_mean=0.656179
+No improvement in 10 epochs
+epoch: 60  i 0  loss: 1.678720474243164
+epoch: 60  i 50  loss: 1.618531346321106
+epoch: 60  i 100  loss: 1.6952333450317383
+epoch: 60  i 150  loss: 0.865081787109375
+epoch: 60  i 200  loss: 1.0050289630889893
+epoch: 60  i 250  loss: 1.5380102396011353
+epoch: 60  i 300  loss: 1.8986483812332153
+epoch: 60  i 350  loss: 2.0291435718536377
+epoch: 60  i 400  loss: 1.8575332164764404
+epoch: 60  i 450  loss: 1.5657109022140503
+epoch: 60  loss: 1.3191674947738647 | train_mae: 0.4048393766592149  train_rmse: 0.5130625027760736
+VAL_MONITOR base_mean_abs=6.405469 geo_mean_abs=0.429448 geo_ratio=0.063015 base_ratio=0.937003 ehign_norm=7.980845 emb_mfe_norm=2.769072 delta_gate_mean=0.016966 gate_phys_mean=0.339409 gate_biattn_mean=0.660600
+OVERFITTING_WARNING gap_rmse= 0.7361286020375042 gap_mae= 0.5407469835747754 gap_pr= 0.2097571481632059
+********save model*********
+epoch: 61  i 0  loss: 1.2981679439544678
+epoch: 61  i 50  loss: 0.7817728519439697
+epoch: 61  i 100  loss: 1.4923352003097534
+epoch: 61  i 150  loss: 1.4401084184646606
+epoch: 61  i 200  loss: 0.8697346448898315
+epoch: 61  i 250  loss: 1.3201563358306885
+epoch: 61  i 300  loss: 0.9529519081115723
+epoch: 61  i 350  loss: 1.531279444694519
+epoch: 61  i 400  loss: 1.7967783212661743
+epoch: 61  i 450  loss: 1.4034134149551392
+epoch: 61  loss: 1.2931840419769287
+VAL_MONITOR base_mean_abs=6.458878 geo_mean_abs=0.475457 geo_ratio=0.068758 base_ratio=0.931277 ehign_norm=7.911912 emb_mfe_norm=2.643726 delta_gate_mean=-0.036892 gate_phys_mean=0.338303 gate_biattn_mean=0.661665
+No improvement in 1 epochs
+epoch: 62  i 0  loss: 1.2675355672836304
+epoch: 62  i 50  loss: 1.3132855892181396
+epoch: 62  i 100  loss: 1.0621082782745361
+epoch: 62  i 150  loss: 1.0845426321029663
+epoch: 62  i 200  loss: 0.9371153116226196
+epoch: 62  i 250  loss: 1.5071768760681152
+epoch: 62  i 300  loss: 1.0550010204315186
+epoch: 62  i 350  loss: 1.3052303791046143
+epoch: 62  i 400  loss: 1.4433047771453857
+epoch: 62  i 450  loss: 1.2299933433532715
+epoch: 62  loss: 1.2895702123641968
+VAL_MONITOR base_mean_abs=6.355043 geo_mean_abs=0.442840 geo_ratio=0.065306 base_ratio=0.934703 ehign_norm=7.972657 emb_mfe_norm=2.691102 delta_gate_mean=-0.032266 gate_phys_mean=0.334721 gate_biattn_mean=0.665279
+No improvement in 2 epochs
+epoch: 63  i 0  loss: 0.7392219305038452
+epoch: 63  i 50  loss: 1.702842354774475
+epoch: 63  i 100  loss: 0.6426275968551636
+epoch: 63  i 150  loss: 1.591976523399353
+epoch: 63  i 200  loss: 1.0947431325912476
+epoch: 63  i 250  loss: 1.0362457036972046
+epoch: 63  i 300  loss: 1.4668797254562378
+epoch: 63  i 350  loss: 1.3709487915039062
+epoch: 63  i 400  loss: 1.2471086978912354
+epoch: 63  i 450  loss: 1.2930262088775635
+epoch: 63  loss: 1.2581266164779663
+VAL_MONITOR base_mean_abs=6.404972 geo_mean_abs=0.431805 geo_ratio=0.063346 base_ratio=0.936594 ehign_norm=7.939674 emb_mfe_norm=2.698100 delta_gate_mean=-0.043270 gate_phys_mean=0.332639 gate_biattn_mean=0.667347
+No improvement in 3 epochs
+epoch: 64  i 0  loss: 1.0443220138549805
+epoch: 64  i 50  loss: 1.2590564489364624
+epoch: 64  i 100  loss: 1.2779216766357422
+epoch: 64  i 150  loss: 1.302020788192749
+epoch: 64  i 200  loss: 1.2907353639602661
+epoch: 64  i 250  loss: 1.0107147693634033
+epoch: 64  i 300  loss: 0.8942569494247437
+epoch: 64  i 350  loss: 1.7863661050796509
+epoch: 64  i 400  loss: 1.7215161323547363
+epoch: 64  i 450  loss: 1.5610265731811523
+epoch: 64  loss: 1.2676963806152344
+VAL_MONITOR base_mean_abs=6.432599 geo_mean_abs=0.457431 geo_ratio=0.066612 base_ratio=0.933416 ehign_norm=7.954124 emb_mfe_norm=2.696587 delta_gate_mean=0.038234 gate_phys_mean=0.329590 gate_biattn_mean=0.670428
+No improvement in 4 epochs
+epoch: 65  i 0  loss: 1.3264473676681519
+epoch: 65  i 50  loss: 1.6139769554138184
+epoch: 65  i 100  loss: 0.9690216779708862
+epoch: 65  i 150  loss: 1.526089072227478
+epoch: 65  i 200  loss: 1.7433674335479736
+epoch: 65  i 250  loss: 1.430176854133606
+epoch: 65  i 300  loss: 0.9138553142547607
+epoch: 65  i 350  loss: 1.4291605949401855
+epoch: 65  i 400  loss: 2.829944133758545
+epoch: 65  i 450  loss: 0.9085642099380493
+epoch: 65  loss: 1.2514145374298096 | train_mae: 0.39476227166295863  train_rmse: 0.49842819533508603
+VAL_MONITOR base_mean_abs=6.466406 geo_mean_abs=0.424445 geo_ratio=0.061774 base_ratio=0.938210 ehign_norm=7.947541 emb_mfe_norm=2.664852 delta_gate_mean=-0.008326 gate_phys_mean=0.329106 gate_biattn_mean=0.670890
+OVERFITTING_WARNING gap_rmse= 0.7710749710625915 gap_mae= 0.5698433786587265 gap_pr= 0.2131708169775407
+No improvement in 5 epochs
+epoch: 66  i 0  loss: 1.257096767425537
+epoch: 66  i 50  loss: 0.9644166827201843
+epoch: 66  i 100  loss: 1.0117238759994507
+epoch: 66  i 150  loss: 0.8232032656669617
+epoch: 66  i 200  loss: 1.1448547840118408
+epoch: 66  i 250  loss: 1.1496272087097168
+epoch: 66  i 300  loss: 0.8906527757644653
+epoch: 66  i 350  loss: 1.0044403076171875
+epoch: 66  i 400  loss: 1.237192988395691
+epoch: 66  i 450  loss: 1.1534355878829956
+epoch: 66  loss: 1.217483401298523
+VAL_MONITOR base_mean_abs=6.371449 geo_mean_abs=0.436568 geo_ratio=0.064309 base_ratio=0.935724 ehign_norm=7.969130 emb_mfe_norm=2.604180 delta_gate_mean=0.021787 gate_phys_mean=0.324161 gate_biattn_mean=0.675826
+No improvement in 6 epochs
+epoch: 67  i 0  loss: 1.6916580200195312
+epoch: 67  i 50  loss: 1.3365757465362549
+epoch: 67  i 100  loss: 0.7696353793144226
+epoch: 67  i 150  loss: 0.6295035481452942
+epoch: 67  i 200  loss: 1.0516654253005981
+epoch: 67  i 250  loss: 1.3536276817321777
+epoch: 67  i 300  loss: 1.2562257051467896
+epoch: 67  i 350  loss: 2.8004884719848633
+epoch: 67  i 400  loss: 1.4901646375656128
+epoch: 67  i 450  loss: 1.0723743438720703
+epoch: 67  loss: 1.2221086025238037
+VAL_MONITOR base_mean_abs=6.427557 geo_mean_abs=0.426358 geo_ratio=0.062426 base_ratio=0.937553 ehign_norm=7.941904 emb_mfe_norm=2.597056 delta_gate_mean=0.036106 gate_phys_mean=0.323819 gate_biattn_mean=0.676181
+No improvement in 7 epochs
+epoch: 68  i 0  loss: 1.0832374095916748
+epoch: 68  i 50  loss: 1.1293609142303467
+epoch: 68  i 100  loss: 2.233002185821533
+epoch: 68  i 150  loss: 2.1144540309906006
+epoch: 68  i 200  loss: 1.0035072565078735
+epoch: 68  i 250  loss: 1.514960527420044
+epoch: 68  i 300  loss: 1.3589717149734497
+epoch: 68  i 350  loss: 1.1022844314575195
+epoch: 68  i 400  loss: 1.3030964136123657
+epoch: 68  i 450  loss: 1.034772276878357
+epoch: 68  loss: 1.2202625274658203
+VAL_MONITOR base_mean_abs=6.498011 geo_mean_abs=0.454883 geo_ratio=0.065601 base_ratio=0.934366 ehign_norm=7.972005 emb_mfe_norm=2.619948 delta_gate_mean=-0.023298 gate_phys_mean=0.317898 gate_biattn_mean=0.682076
+No improvement in 8 epochs
+epoch: 69  i 0  loss: 1.035038709640503
+epoch: 69  i 50  loss: 0.9621069431304932
+epoch: 69  i 100  loss: 1.1038106679916382
+epoch: 69  i 150  loss: 0.8869578838348389
+epoch: 69  i 200  loss: 1.3200874328613281
+epoch: 69  i 250  loss: 0.8229622840881348
+epoch: 69  i 300  loss: 1.0439491271972656
+epoch: 69  i 350  loss: 1.250870704650879
+epoch: 69  i 400  loss: 1.9113504886627197
+epoch: 69  i 450  loss: 1.1424275636672974
+epoch: 69  loss: 1.1935088634490967
+VAL_MONITOR base_mean_abs=6.421236 geo_mean_abs=0.418200 geo_ratio=0.061327 base_ratio=0.938654 ehign_norm=8.014219 emb_mfe_norm=2.679560 delta_gate_mean=0.030284 gate_phys_mean=0.322785 gate_biattn_mean=0.677211
+No improvement in 9 epochs
+epoch: 70  i 0  loss: 1.111146330833435
+epoch: 70  i 50  loss: 0.9549593329429626
+epoch: 70  i 100  loss: 0.8464822173118591
+epoch: 70  i 150  loss: 1.0614573955535889
+epoch: 70  i 200  loss: 0.9027085304260254
+epoch: 70  i 250  loss: 1.3159546852111816
+epoch: 70  i 300  loss: 0.934805154800415
+epoch: 70  i 350  loss: 1.190309762954712
+epoch: 70  i 400  loss: 0.9965810179710388
+epoch: 70  i 450  loss: 1.2753374576568604
+epoch: 70  loss: 1.166582703590393 | train_mae: 0.3807057180777699  train_rmse: 0.48082310111104043
+VAL_MONITOR base_mean_abs=6.359162 geo_mean_abs=0.416366 geo_ratio=0.061628 base_ratio=0.938352 ehign_norm=8.015168 emb_mfe_norm=2.636948 delta_gate_mean=-0.037244 gate_phys_mean=0.316322 gate_biattn_mean=0.683638
+OVERFITTING_WARNING gap_rmse= 0.7708419351519542 gap_mae= 0.5671520269993866 gap_pr= 0.21674282446547688
+No improvement in 10 epochs
+epoch: 71  i 0  loss: 1.1151463985443115
+epoch: 71  i 50  loss: 0.7822907567024231
+epoch: 71  i 100  loss: 0.8383891582489014
+epoch: 71  i 150  loss: 0.7534337639808655
+epoch: 71  i 200  loss: 1.345748782157898
+epoch: 71  i 250  loss: 1.1130069494247437
+epoch: 71  i 300  loss: 1.571182370185852
+epoch: 71  i 350  loss: 1.095900058746338
+epoch: 71  i 400  loss: 0.7499498128890991
+epoch: 71  i 450  loss: 1.4967106580734253
+epoch: 71  loss: 1.1669923067092896
+VAL_MONITOR base_mean_abs=6.402273 geo_mean_abs=0.417654 geo_ratio=0.061437 base_ratio=0.938503 ehign_norm=8.004486 emb_mfe_norm=2.651046 delta_gate_mean=-0.040298 gate_phys_mean=0.311994 gate_biattn_mean=0.688059
+No improvement in 11 epochs
+epoch: 72  i 0  loss: 1.1760061979293823
+epoch: 72  i 50  loss: 0.8476738333702087
+epoch: 72  i 100  loss: 1.0154573917388916
+epoch: 72  i 150  loss: 1.4676719903945923
+epoch: 72  i 200  loss: 0.9024906754493713
+epoch: 72  i 250  loss: 1.1673935651779175
+epoch: 72  i 300  loss: 0.8990154266357422
+epoch: 72  i 350  loss: 0.6272234320640564
+epoch: 72  i 400  loss: 1.6344726085662842
+epoch: 72  i 450  loss: 1.4824868440628052
+epoch: 72  loss: 1.1749695539474487
+VAL_MONITOR base_mean_abs=6.383807 geo_mean_abs=0.397732 geo_ratio=0.058872 base_ratio=0.941087 ehign_norm=8.045294 emb_mfe_norm=2.625609 delta_gate_mean=0.038581 gate_phys_mean=0.302544 gate_biattn_mean=0.697479
+No improvement in 12 epochs
+epoch: 73  i 0  loss: 1.35189950466156
+epoch: 73  i 50  loss: 0.9124937057495117
+epoch: 73  i 100  loss: 1.003088355064392
+epoch: 73  i 150  loss: 1.8413519859313965
+epoch: 73  i 200  loss: 1.3398042917251587
+epoch: 73  i 250  loss: 1.2384839057922363
+epoch: 73  i 300  loss: 1.1652696132659912
+epoch: 73  i 350  loss: 0.889004111289978
+epoch: 73  i 400  loss: 1.3426674604415894
+epoch: 73  i 450  loss: 1.2218358516693115
+epoch: 73  loss: 1.1566790342330933
+VAL_MONITOR base_mean_abs=6.327344 geo_mean_abs=0.397199 geo_ratio=0.059326 base_ratio=0.940634 ehign_norm=8.073228 emb_mfe_norm=2.634239 delta_gate_mean=0.013660 gate_phys_mean=0.303471 gate_biattn_mean=0.696520
+No improvement in 13 epochs
+epoch: 74  i 0  loss: 1.1041221618652344
+epoch: 74  i 50  loss: 1.5870132446289062
+epoch: 74  i 100  loss: 0.9828228950500488
+epoch: 74  i 150  loss: 1.1949007511138916
+epoch: 74  i 200  loss: 1.1809126138687134
+epoch: 74  i 250  loss: 1.3358818292617798
+epoch: 74  i 300  loss: 0.8464952111244202
+epoch: 74  i 350  loss: 1.0414286851882935
+epoch: 74  i 400  loss: 1.3051891326904297
+epoch: 74  i 450  loss: 1.3393666744232178
+epoch: 74  loss: 1.1406632661819458
+VAL_MONITOR base_mean_abs=6.481463 geo_mean_abs=0.364784 geo_ratio=0.053484 base_ratio=0.946484 ehign_norm=8.006788 emb_mfe_norm=2.648891 delta_gate_mean=-0.042795 gate_phys_mean=0.308989 gate_biattn_mean=0.691051
+No improvement in 14 epochs
+epoch: 75  i 0  loss: 1.4779099225997925
+epoch: 75  i 50  loss: 1.0958174467086792
+epoch: 75  i 100  loss: 1.4895942211151123
+epoch: 75  i 150  loss: 1.0690885782241821
+epoch: 75  i 200  loss: 0.9389019012451172
+epoch: 75  i 250  loss: 1.1638621091842651
+epoch: 75  i 300  loss: 1.4849650859832764
+epoch: 75  i 350  loss: 1.680030107498169
+epoch: 75  i 400  loss: 0.9478954076766968
+epoch: 75  i 450  loss: 0.9887574911117554
+epoch: 75  loss: 1.131339192390442 | train_mae: 0.3802888661420264  train_rmse: 0.4810375409550002
+VAL_MONITOR base_mean_abs=6.425355 geo_mean_abs=0.391630 geo_ratio=0.057669 base_ratio=0.942356 ehign_norm=8.088621 emb_mfe_norm=2.586965 delta_gate_mean=-0.022746 gate_phys_mean=0.305509 gate_biattn_mean=0.694513
+OVERFITTING_WARNING gap_rmse= 0.7680614586219333 gap_mae= 0.5704241106260287 gap_pr= 0.21104304975171684
+********save model*********
+epoch: 76  i 0  loss: 0.8791860938072205
+epoch: 76  i 50  loss: 0.770073413848877
+epoch: 76  i 100  loss: 0.8206377029418945
+epoch: 76  i 150  loss: 1.2551372051239014
+epoch: 76  i 200  loss: 1.1397901773452759
+epoch: 76  i 250  loss: 0.8419785499572754
+epoch: 76  i 300  loss: 0.9575791954994202
+epoch: 76  i 350  loss: 1.4289740324020386
+epoch: 76  i 400  loss: 0.7687994241714478
+epoch: 76  i 450  loss: 1.0578346252441406
+epoch: 76  loss: 1.1365669965744019
+VAL_MONITOR base_mean_abs=6.417187 geo_mean_abs=0.403758 geo_ratio=0.059423 base_ratio=0.940572 ehign_norm=8.053127 emb_mfe_norm=2.581766 delta_gate_mean=-0.019126 gate_phys_mean=0.295814 gate_biattn_mean=0.704181
+No improvement in 1 epochs
+epoch: 77  i 0  loss: 0.7390494346618652
+epoch: 77  i 50  loss: 1.4878959655761719
+epoch: 77  i 100  loss: 1.1441738605499268
+epoch: 77  i 150  loss: 0.9039413332939148
+epoch: 77  i 200  loss: 1.752987265586853
+epoch: 77  i 250  loss: 0.6528958082199097
+epoch: 77  i 300  loss: 0.8207266330718994
+epoch: 77  i 350  loss: 1.246894121170044
+epoch: 77  i 400  loss: 1.1178412437438965
+epoch: 77  i 450  loss: 1.3521037101745605
+epoch: 77  loss: 1.0869860649108887
+VAL_MONITOR base_mean_abs=6.341335 geo_mean_abs=0.374596 geo_ratio=0.056009 base_ratio=0.944007 ehign_norm=8.004989 emb_mfe_norm=2.631167 delta_gate_mean=-0.006859 gate_phys_mean=0.298460 gate_biattn_mean=0.701545
+No improvement in 2 epochs
+epoch: 78  i 0  loss: 0.860349178314209
+epoch: 78  i 50  loss: 1.0690017938613892
+epoch: 78  i 100  loss: 0.8612083792686462
+epoch: 78  i 150  loss: 0.6302968263626099
+epoch: 78  i 200  loss: 0.758472204208374
+epoch: 78  i 250  loss: 0.9114153981208801
+epoch: 78  i 300  loss: 0.8668453693389893
+epoch: 78  i 350  loss: 1.047118067741394
+epoch: 78  i 400  loss: 0.9245232343673706
+epoch: 78  i 450  loss: 0.9052631855010986
+epoch: 78  loss: 1.097994327545166
+VAL_MONITOR base_mean_abs=6.394886 geo_mean_abs=0.372399 geo_ratio=0.055219 base_ratio=0.944753 ehign_norm=8.051638 emb_mfe_norm=2.612559 delta_gate_mean=0.001274 gate_phys_mean=0.296990 gate_biattn_mean=0.703018
+No improvement in 3 epochs
+epoch: 79  i 0  loss: 0.9995747804641724
+epoch: 79  i 50  loss: 1.1431937217712402
+epoch: 79  i 100  loss: 1.324753999710083
+epoch: 79  i 150  loss: 0.862396240234375
+epoch: 79  i 200  loss: 0.968400239944458
+epoch: 79  i 250  loss: 0.9319103956222534
+epoch: 79  i 300  loss: 0.6850736737251282
+epoch: 79  i 350  loss: 1.2877639532089233
+epoch: 79  i 400  loss: 1.4720134735107422
+epoch: 79  i 450  loss: 1.2090305089950562
+epoch: 79  loss: 1.0910332202911377
+VAL_MONITOR base_mean_abs=6.396023 geo_mean_abs=0.384413 geo_ratio=0.056933 base_ratio=0.943040 ehign_norm=8.039211 emb_mfe_norm=2.609755 delta_gate_mean=0.007862 gate_phys_mean=0.299521 gate_biattn_mean=0.700471
+No improvement in 4 epochs
+epoch: 80  i 0  loss: 1.0372002124786377
+epoch: 80  i 50  loss: 0.8670493364334106
+epoch: 80  i 100  loss: 0.7166519165039062
+epoch: 80  i 150  loss: 1.3864367008209229
+epoch: 80  i 200  loss: 0.8474639654159546
+epoch: 80  i 250  loss: 0.7601608037948608
+epoch: 80  i 300  loss: 0.8621926307678223
+epoch: 80  i 350  loss: 0.6891860961914062
+epoch: 80  i 400  loss: 1.167677879333496
+epoch: 80  i 450  loss: 1.1830530166625977
+epoch: 80  loss: 1.0613707304000854 | train_mae: 0.3693615194891586  train_rmse: 0.4669556930862806
+VAL_MONITOR base_mean_abs=6.462287 geo_mean_abs=0.361401 geo_ratio=0.053168 base_ratio=0.946813 ehign_norm=7.978007 emb_mfe_norm=2.607631 delta_gate_mean=-0.025835 gate_phys_mean=0.298593 gate_biattn_mean=0.701429
+OVERFITTING_WARNING gap_rmse= 0.7920556633035416 gap_mae= 0.5888005192095769 gap_pr= 0.21588987678738636
+No improvement in 5 epochs
+epoch: 81  i 0  loss: 1.5486193895339966
+epoch: 81  i 50  loss: 0.9212824106216431
+epoch: 81  i 100  loss: 1.0348297357559204
+epoch: 81  i 150  loss: 0.9642853140830994
+epoch: 81  i 200  loss: 1.8360435962677002
+epoch: 81  i 250  loss: 0.8273118138313293
+epoch: 81  i 300  loss: 1.6957051753997803
+epoch: 81  i 350  loss: 1.2084909677505493
+epoch: 81  i 400  loss: 0.7692058682441711
+epoch: 81  i 450  loss: 1.3982415199279785
+epoch: 81  loss: 1.0707556009292603
+VAL_MONITOR base_mean_abs=6.571591 geo_mean_abs=0.366124 geo_ratio=0.052935 base_ratio=0.947088 ehign_norm=8.123149 emb_mfe_norm=2.531502 delta_gate_mean=-0.020742 gate_phys_mean=0.296986 gate_biattn_mean=0.703018
+No improvement in 6 epochs
+epoch: 82  i 0  loss: 1.3841571807861328
+epoch: 82  i 50  loss: 1.1685521602630615
+epoch: 82  i 100  loss: 0.7872517704963684
+epoch: 82  i 150  loss: 1.0855365991592407
+epoch: 82  i 200  loss: 0.8068112134933472
+epoch: 82  i 250  loss: 1.3759758472442627
+epoch: 82  i 300  loss: 1.1073296070098877
+epoch: 82  i 350  loss: 1.1997699737548828
+epoch: 82  i 400  loss: 1.5494027137756348
+epoch: 82  i 450  loss: 1.1036903858184814
+epoch: 82  loss: 1.0703951120376587
+VAL_MONITOR base_mean_abs=6.541619 geo_mean_abs=0.354335 geo_ratio=0.051566 base_ratio=0.948402 ehign_norm=8.109763 emb_mfe_norm=2.513683 delta_gate_mean=-0.032040 gate_phys_mean=0.293350 gate_biattn_mean=0.706667
+No improvement in 7 epochs
+epoch: 83  i 0  loss: 1.2621006965637207
+epoch: 83  i 50  loss: 1.3755203485488892
+epoch: 83  i 100  loss: 1.7200008630752563
+epoch: 83  i 150  loss: 1.2880712747573853
+epoch: 83  i 200  loss: 1.2569535970687866
+epoch: 83  i 250  loss: 1.4212305545806885
+epoch: 83  i 300  loss: 0.7879894375801086
+epoch: 83  i 350  loss: 0.9335471391677856
+epoch: 83  i 400  loss: 0.7968447804450989
+epoch: 83  i 450  loss: 0.9352383613586426
+epoch: 83  loss: 1.054887294769287
+VAL_MONITOR base_mean_abs=6.436790 geo_mean_abs=0.361306 geo_ratio=0.053322 base_ratio=0.946680 ehign_norm=8.115960 emb_mfe_norm=2.536815 delta_gate_mean=-0.007543 gate_phys_mean=0.291215 gate_biattn_mean=0.708798
+No improvement in 8 epochs
+epoch: 84  i 0  loss: 0.8310942649841309
+epoch: 84  i 50  loss: 0.9428807497024536
+epoch: 84  i 100  loss: 2.3329296112060547
+epoch: 84  i 150  loss: 0.6328978538513184
+epoch: 84  i 200  loss: 0.8682914972305298
+epoch: 84  i 250  loss: 0.6272895336151123
+epoch: 84  i 300  loss: 1.032494306564331
+epoch: 84  i 350  loss: 1.2802231311798096
+epoch: 84  i 400  loss: 1.0217572450637817
+epoch: 84  i 450  loss: 0.8461032509803772
+epoch: 84  loss: 1.0414680242538452
+VAL_MONITOR base_mean_abs=6.441406 geo_mean_abs=0.339773 geo_ratio=0.050315 base_ratio=0.949680 ehign_norm=8.144548 emb_mfe_norm=2.543171 delta_gate_mean=0.007985 gate_phys_mean=0.285631 gate_biattn_mean=0.714382
+No improvement in 9 epochs
+epoch: 85  i 0  loss: 0.8688361644744873
+epoch: 85  i 50  loss: 1.452246904373169
+epoch: 85  i 100  loss: 1.761248230934143
+epoch: 85  i 150  loss: 0.5935235619544983
+epoch: 85  i 200  loss: 0.6233812570571899
+epoch: 85  i 250  loss: 0.9067486524581909
+epoch: 85  i 300  loss: 1.1058467626571655
+epoch: 85  i 350  loss: 1.249874234199524
+epoch: 85  i 400  loss: 0.9232847094535828
+epoch: 85  i 450  loss: 0.8822596073150635
+epoch: 85  loss: 1.0289069414138794 | train_mae: 0.365167724508412  train_rmse: 0.4603561241492823
+VAL_MONITOR base_mean_abs=6.423651 geo_mean_abs=0.373602 geo_ratio=0.055157 base_ratio=0.944895 ehign_norm=8.156643 emb_mfe_norm=2.475136 delta_gate_mean=0.010411 gate_phys_mean=0.289338 gate_biattn_mean=0.710662
+OVERFITTING_WARNING gap_rmse= 0.8065573590937692 gap_mae= 0.5943838526398142 gap_pr= 0.21847041973578485
+No improvement in 10 epochs
+epoch: 86  i 0  loss: 1.114371657371521
+epoch: 86  i 50  loss: 0.9209535121917725
+epoch: 86  i 100  loss: 0.8276534676551819
+epoch: 86  i 150  loss: 1.4302409887313843
+epoch: 86  i 200  loss: 1.011941909790039
+epoch: 86  i 250  loss: 0.9375275373458862
+epoch: 86  i 300  loss: 0.8745948672294617
+epoch: 86  i 350  loss: 1.239311933517456
+epoch: 86  i 400  loss: 1.1823110580444336
+epoch: 86  i 450  loss: 1.078819990158081
+epoch: 86  loss: 1.0236300230026245
+VAL_MONITOR base_mean_abs=6.387145 geo_mean_abs=0.343990 geo_ratio=0.051265 base_ratio=0.948730 ehign_norm=8.167592 emb_mfe_norm=2.478321 delta_gate_mean=0.055006 gate_phys_mean=0.285827 gate_biattn_mean=0.714098
+No improvement in 11 epochs
+epoch: 87  i 0  loss: 0.9219006299972534
+epoch: 87  i 50  loss: 0.6252610087394714
+epoch: 87  i 100  loss: 0.9831642508506775
+epoch: 87  i 150  loss: 1.4140281677246094
+epoch: 87  i 200  loss: 0.8748675584793091
+epoch: 87  i 250  loss: 1.0616717338562012
+epoch: 87  i 300  loss: 1.1324152946472168
+epoch: 87  i 350  loss: 0.8881468176841736
+epoch: 87  i 400  loss: 1.0678660869598389
+epoch: 87  i 450  loss: 0.9482370615005493
+epoch: 87  loss: 0.9828953146934509
+VAL_MONITOR base_mean_abs=6.431960 geo_mean_abs=0.344613 geo_ratio=0.051034 base_ratio=0.948961 ehign_norm=8.130733 emb_mfe_norm=2.452020 delta_gate_mean=0.044297 gate_phys_mean=0.288736 gate_biattn_mean=0.711230
+No improvement in 12 epochs
+epoch: 88  i 0  loss: 0.7761678695678711
+epoch: 88  i 50  loss: 1.0325000286102295
+epoch: 88  i 100  loss: 0.9106820821762085
+epoch: 88  i 150  loss: 0.620550274848938
+epoch: 88  i 200  loss: 1.235945701599121
+epoch: 88  i 250  loss: 0.8378922939300537
+epoch: 88  i 300  loss: 1.3437280654907227
+epoch: 88  i 350  loss: 0.6013901233673096
+epoch: 88  i 400  loss: 0.9422675371170044
+epoch: 88  i 450  loss: 0.645760178565979
+epoch: 88  loss: 0.9893467426300049
+VAL_MONITOR base_mean_abs=6.333452 geo_mean_abs=0.363900 geo_ratio=0.054503 base_ratio=0.945517 ehign_norm=8.197464 emb_mfe_norm=2.499827 delta_gate_mean=0.020462 gate_phys_mean=0.287056 gate_biattn_mean=0.712962
+********save model*********
+epoch: 89  i 0  loss: 1.0193359851837158
+epoch: 89  i 50  loss: 0.8893911838531494
+epoch: 89  i 100  loss: 0.7174484729766846
+epoch: 89  i 150  loss: 0.92503422498703
+epoch: 89  i 200  loss: 1.1547514200210571
+epoch: 89  i 250  loss: 0.8445478677749634
+epoch: 89  i 300  loss: 1.9052793979644775
+epoch: 89  i 350  loss: 0.7546719908714294
+epoch: 89  i 400  loss: 1.0931684970855713
+epoch: 89  i 450  loss: 0.8595678806304932
+epoch: 89  loss: 0.9814052581787109
+VAL_MONITOR base_mean_abs=6.301918 geo_mean_abs=0.332970 geo_ratio=0.050319 base_ratio=0.949698 ehign_norm=8.094656 emb_mfe_norm=2.499422 delta_gate_mean=0.005422 gate_phys_mean=0.281015 gate_biattn_mean=0.718981
+No improvement in 1 epochs
+epoch: 90  i 0  loss: 1.1701785326004028
+epoch: 90  i 50  loss: 0.8742455840110779
+epoch: 90  i 100  loss: 0.7536137104034424
+epoch: 90  i 150  loss: 0.8233328461647034
+epoch: 90  i 200  loss: 0.7024310231208801
+epoch: 90  i 250  loss: 0.84600830078125
+epoch: 90  i 300  loss: 1.2285150289535522
+epoch: 90  i 350  loss: 0.8413719534873962
+epoch: 90  i 400  loss: 0.930022120475769
+epoch: 90  i 450  loss: 0.7347720265388489
+epoch: 90  loss: 0.9661458134651184 | train_mae: 0.3563375587366065  train_rmse: 0.44957423169470767
+VAL_MONITOR base_mean_abs=6.408097 geo_mean_abs=0.347920 geo_ratio=0.051696 base_ratio=0.948251 ehign_norm=8.184995 emb_mfe_norm=2.475750 delta_gate_mean=0.032090 gate_phys_mean=0.281998 gate_biattn_mean=0.717995
+OVERFITTING_WARNING gap_rmse= 0.8108061559393523 gap_mae= 0.6022007500144393 gap_pr= 0.2163504737053561
+No improvement in 2 epochs
+epoch: 91  i 0  loss: 0.7938179969787598
+epoch: 91  i 50  loss: 0.7865045666694641
+epoch: 91  i 100  loss: 1.0762802362442017
+epoch: 91  i 150  loss: 0.931193470954895
+epoch: 91  i 200  loss: 0.8662317991256714
+epoch: 91  i 250  loss: 0.8315378427505493
+epoch: 91  i 300  loss: 0.7335542440414429
+epoch: 91  i 350  loss: 1.0797277688980103
+epoch: 91  i 400  loss: 0.9467359185218811
+epoch: 91  i 450  loss: 0.7688019871711731
+epoch: 91  loss: 0.9784637093544006
+VAL_MONITOR base_mean_abs=6.374148 geo_mean_abs=0.328258 geo_ratio=0.049101 base_ratio=0.950897 ehign_norm=8.202396 emb_mfe_norm=2.504649 delta_gate_mean=0.002109 gate_phys_mean=0.282104 gate_biattn_mean=0.717871
+No improvement in 3 epochs
+epoch: 92  i 0  loss: 0.8162018060684204
+epoch: 92  i 50  loss: 0.8805223703384399
+epoch: 92  i 100  loss: 0.7222534418106079
+epoch: 92  i 150  loss: 0.8315731287002563
+epoch: 92  i 200  loss: 1.083534598350525
+epoch: 92  i 250  loss: 0.7154544591903687
+epoch: 92  i 300  loss: 0.7666283845901489
+epoch: 92  i 350  loss: 0.9454631805419922
+epoch: 92  i 400  loss: 0.8515046834945679
+epoch: 92  i 450  loss: 1.1115918159484863
+epoch: 92  loss: 0.968039333820343
+VAL_MONITOR base_mean_abs=6.439844 geo_mean_abs=0.322670 geo_ratio=0.047892 base_ratio=0.952095 ehign_norm=8.194357 emb_mfe_norm=2.470874 delta_gate_mean=-0.003022 gate_phys_mean=0.287620 gate_biattn_mean=0.712385
+No improvement in 4 epochs
+epoch: 93  i 0  loss: 0.631282389163971
+epoch: 93  i 50  loss: 0.9434080123901367
+epoch: 93  i 100  loss: 0.8119462728500366
+epoch: 93  i 150  loss: 1.38861083984375
+epoch: 93  i 200  loss: 0.8534637689590454
+epoch: 93  i 250  loss: 0.7886152863502502
+epoch: 93  i 300  loss: 0.822332501411438
+epoch: 93  i 350  loss: 0.7064074277877808
+epoch: 93  i 400  loss: 0.9527418613433838
+epoch: 93  i 450  loss: 0.7991412878036499
+epoch: 93  loss: 0.9496119022369385
+VAL_MONITOR base_mean_abs=6.388281 geo_mean_abs=0.301802 geo_ratio=0.045272 base_ratio=0.954723 ehign_norm=8.076709 emb_mfe_norm=2.509283 delta_gate_mean=-0.005147 gate_phys_mean=0.279623 gate_biattn_mean=0.720375
+********save model*********
+epoch: 94  i 0  loss: 0.8827635049819946
+epoch: 94  i 50  loss: 0.8342102766036987
+epoch: 94  i 100  loss: 0.857182502746582
+epoch: 94  i 150  loss: 0.5889710187911987
+epoch: 94  i 200  loss: 0.8552637100219727
+epoch: 94  i 250  loss: 0.734971284866333
+epoch: 94  i 300  loss: 1.0115694999694824
+epoch: 94  i 350  loss: 0.8440533876419067
+epoch: 94  i 400  loss: 0.8953667283058167
+epoch: 94  i 450  loss: 1.032922625541687
+epoch: 94  loss: 0.9384939670562744
+VAL_MONITOR base_mean_abs=6.377131 geo_mean_abs=0.340119 geo_ratio=0.050766 base_ratio=0.949254 ehign_norm=8.007259 emb_mfe_norm=2.434435 delta_gate_mean=0.034340 gate_phys_mean=0.279594 gate_biattn_mean=0.720401
+No improvement in 1 epochs
+epoch: 95  i 0  loss: 1.226631760597229
+epoch: 95  i 50  loss: 0.6691478490829468
+epoch: 95  i 100  loss: 0.6824814081192017
+epoch: 95  i 150  loss: 1.5554780960083008
+epoch: 95  i 200  loss: 0.8455231785774231
+epoch: 95  i 250  loss: 1.1912341117858887
+epoch: 95  i 300  loss: 0.8424744606018066
+epoch: 95  i 350  loss: 0.9518244862556458
+epoch: 95  i 400  loss: 0.8609039783477783
+epoch: 95  i 450  loss: 0.7663047313690186
+epoch: 95  loss: 0.9322977662086487 | train_mae: 0.3534711158295878  train_rmse: 0.44723764978830066
+VAL_MONITOR base_mean_abs=6.370028 geo_mean_abs=0.328862 geo_ratio=0.049231 base_ratio=0.950781 ehign_norm=8.156496 emb_mfe_norm=2.452695 delta_gate_mean=0.016527 gate_phys_mean=0.281399 gate_biattn_mean=0.718590
+OVERFITTING_WARNING gap_rmse= 0.7980468684444604 gap_mae= 0.5902553754929041 gap_pr= 0.21829635296719108
+No improvement in 2 epochs
+epoch: 96  i 0  loss: 1.2717912197113037
+epoch: 96  i 50  loss: 0.90367591381073
+epoch: 96  i 100  loss: 1.0479170083999634
+epoch: 96  i 150  loss: 0.8321086168289185
+epoch: 96  i 200  loss: 1.1201708316802979
+epoch: 96  i 250  loss: 0.7783319354057312
+epoch: 96  i 300  loss: 1.279740810394287
+epoch: 96  i 350  loss: 0.789259672164917
+epoch: 96  i 400  loss: 0.8134089708328247
+epoch: 96  i 450  loss: 0.7565911412239075
+epoch: 96  loss: 0.9630662798881531
+VAL_MONITOR base_mean_abs=6.358168 geo_mean_abs=0.327302 geo_ratio=0.049054 base_ratio=0.950941 ehign_norm=8.023723 emb_mfe_norm=2.369985 delta_gate_mean=-0.017325 gate_phys_mean=0.278041 gate_biattn_mean=0.721964
+No improvement in 3 epochs
+epoch: 97  i 0  loss: 0.9825699329376221
+epoch: 97  i 50  loss: 1.0796046257019043
+epoch: 97  i 100  loss: 0.8266173601150513
+epoch: 97  i 150  loss: 1.1048502922058105
+epoch: 97  i 200  loss: 1.04656183719635
+epoch: 97  i 250  loss: 0.9242439270019531
+epoch: 97  i 300  loss: 0.6136599779129028
+epoch: 97  i 350  loss: 1.1788012981414795
+epoch: 97  i 400  loss: 0.9752528071403503
+epoch: 97  i 450  loss: 1.0176234245300293
+epoch: 97  loss: 0.9417939186096191
+VAL_MONITOR base_mean_abs=6.436151 geo_mean_abs=0.299707 geo_ratio=0.044661 base_ratio=0.955353 ehign_norm=8.247726 emb_mfe_norm=2.476081 delta_gate_mean=0.010684 gate_phys_mean=0.270517 gate_biattn_mean=0.729421
+No improvement in 4 epochs
+epoch: 98  i 0  loss: 0.7462277412414551
+epoch: 98  i 50  loss: 0.9162524938583374
+epoch: 98  i 100  loss: 1.0047767162322998
+epoch: 98  i 150  loss: 1.2318933010101318
+epoch: 98  i 200  loss: 0.9493230581283569
+epoch: 98  i 250  loss: 0.8816079497337341
+epoch: 98  i 300  loss: 1.1202658414840698
+epoch: 98  i 350  loss: 0.8403353691101074
+epoch: 98  i 400  loss: 0.9957319498062134
+epoch: 98  i 450  loss: 0.6909138560295105
+epoch: 98  loss: 0.9267773032188416
+VAL_MONITOR base_mean_abs=6.232884 geo_mean_abs=0.324987 geo_ratio=0.049755 base_ratio=0.950284 ehign_norm=8.252424 emb_mfe_norm=2.435414 delta_gate_mean=0.025443 gate_phys_mean=0.279721 gate_biattn_mean=0.720259
+No improvement in 5 epochs
+epoch: 99  i 0  loss: 0.9761385917663574
+epoch: 99  i 50  loss: 0.9280439615249634
+epoch: 99  i 100  loss: 1.7552480697631836
+epoch: 99  i 150  loss: 0.6729614734649658
+epoch: 99  i 200  loss: 1.0015678405761719
+epoch: 99  i 250  loss: 0.5676852464675903
+epoch: 99  i 300  loss: 0.9482158422470093
+epoch: 99  i 350  loss: 0.8218687176704407
+epoch: 99  i 400  loss: 2.240600109100342
+epoch: 99  i 450  loss: 0.712401807308197
+epoch: 99  loss: 0.9341269135475159
+VAL_MONITOR base_mean_abs=6.339489 geo_mean_abs=0.328032 geo_ratio=0.049387 base_ratio=0.950621 ehign_norm=8.221824 emb_mfe_norm=2.415100 delta_gate_mean=0.015194 gate_phys_mean=0.274203 gate_biattn_mean=0.725746
+********save model*********
+epoch: 100  i 0  loss: 0.9083917737007141
+epoch: 100  i 50  loss: 0.9247815608978271
+epoch: 100  i 100  loss: 0.7117033004760742
+epoch: 100  i 150  loss: 1.1330931186676025
+epoch: 100  i 200  loss: 0.9718055725097656
+epoch: 100  i 250  loss: 0.8068848848342896
+epoch: 100  i 300  loss: 1.0582952499389648
+epoch: 100  i 350  loss: 0.8081781268119812
+epoch: 100  i 400  loss: 0.9698543548583984
+epoch: 100  i 450  loss: 0.7381607294082642
+epoch: 100  loss: 0.9344365000724792 | train_mae: 0.36370156095141454  train_rmse: 0.4601980474309919
+VAL_MONITOR base_mean_abs=6.379474 geo_mean_abs=0.307708 geo_ratio=0.046178 base_ratio=0.953817 ehign_norm=8.173715 emb_mfe_norm=2.487770 delta_gate_mean=-0.025149 gate_phys_mean=0.276378 gate_biattn_mean=0.723624
+OVERFITTING_WARNING gap_rmse= 0.7945724764163582 gap_mae= 0.5874941903078013 gap_pr= 0.21765657012631368
+No improvement in 1 epochs
+epoch: 101  i 0  loss: 0.8096531629562378
+epoch: 101  i 50  loss: 0.9198535680770874
+epoch: 101  i 100  loss: 0.8133000731468201
+epoch: 101  i 150  loss: 0.7157032489776611
+epoch: 101  i 200  loss: 1.1974074840545654
+epoch: 101  i 250  loss: 0.9435116648674011
+epoch: 101  i 300  loss: 0.7353403568267822
+epoch: 101  i 350  loss: 1.0684864521026611
+epoch: 101  i 400  loss: 0.949233889579773
+epoch: 101  i 450  loss: 0.7186352014541626
+epoch: 101  loss: 0.8978172540664673
+VAL_MONITOR base_mean_abs=6.353977 geo_mean_abs=0.305839 geo_ratio=0.046037 base_ratio=0.953995 ehign_norm=8.203169 emb_mfe_norm=2.527711 delta_gate_mean=-0.042339 gate_phys_mean=0.269880 gate_biattn_mean=0.730140
+No improvement in 2 epochs
+epoch: 102  i 0  loss: 0.758000373840332
+epoch: 102  i 50  loss: 1.597343921661377
+epoch: 102  i 100  loss: 1.7522809505462646
+epoch: 102  i 150  loss: 0.6737205982208252
+epoch: 102  i 200  loss: 1.1903510093688965
+epoch: 102  i 250  loss: 1.124000072479248
+epoch: 102  i 300  loss: 1.02833890914917
+epoch: 102  i 350  loss: 1.1258455514907837
+epoch: 102  i 400  loss: 1.0354557037353516
+epoch: 102  i 450  loss: 1.3015596866607666
+epoch: 102  loss: 0.9032429456710815
+VAL_MONITOR base_mean_abs=6.454688 geo_mean_abs=0.286002 geo_ratio=0.042560 base_ratio=0.957377 ehign_norm=8.162589 emb_mfe_norm=2.477862 delta_gate_mean=-0.009935 gate_phys_mean=0.268748 gate_biattn_mean=0.731250
+No improvement in 3 epochs
+epoch: 103  i 0  loss: 1.2877418994903564
+epoch: 103  i 50  loss: 1.122328281402588
+epoch: 103  i 100  loss: 0.6144896745681763
+epoch: 103  i 150  loss: 0.933381199836731
+epoch: 103  i 200  loss: 1.0211396217346191
+epoch: 103  i 250  loss: 1.0118939876556396
+epoch: 103  i 300  loss: 0.8909507393836975
+epoch: 103  i 350  loss: 1.2745771408081055
+epoch: 103  i 400  loss: 0.7764614224433899
+epoch: 103  i 450  loss: 0.9399878978729248
+epoch: 103  loss: 0.8880252242088318
+VAL_MONITOR base_mean_abs=6.373224 geo_mean_abs=0.276525 geo_ratio=0.041754 base_ratio=0.958248 ehign_norm=8.227484 emb_mfe_norm=2.396121 delta_gate_mean=0.022863 gate_phys_mean=0.267394 gate_biattn_mean=0.732591
+No improvement in 4 epochs
+epoch: 104  i 0  loss: 0.8407914638519287
+epoch: 104  i 50  loss: 0.6486422419548035
+epoch: 104  i 100  loss: 1.440169334411621
+epoch: 104  i 150  loss: 2.1665854454040527
+epoch: 104  i 200  loss: 0.5993502140045166
+epoch: 104  i 250  loss: 0.44616276025772095
+epoch: 104  i 300  loss: 1.0030900239944458
+epoch: 104  i 350  loss: 0.8894758224487305
+epoch: 104  i 400  loss: 0.9813541173934937
+epoch: 104  i 450  loss: 1.296680212020874
+epoch: 104  loss: 0.8710036873817444
+VAL_MONITOR base_mean_abs=6.302770 geo_mean_abs=0.278602 geo_ratio=0.042510 base_ratio=0.957520 ehign_norm=8.167698 emb_mfe_norm=2.428294 delta_gate_mean=0.039290 gate_phys_mean=0.275526 gate_biattn_mean=0.724521
+********save model*********
+epoch: 105  i 0  loss: 0.48667266964912415
+epoch: 105  i 50  loss: 0.9940812587738037
+epoch: 105  i 100  loss: 1.0152250528335571
+epoch: 105  i 150  loss: 1.544151782989502
+epoch: 105  i 200  loss: 0.7008581161499023
+epoch: 105  i 250  loss: 0.6405990719795227
+epoch: 105  i 300  loss: 0.7509145736694336
+epoch: 105  i 350  loss: 0.8589982986450195
+epoch: 105  i 400  loss: 0.9152609705924988
+epoch: 105  i 450  loss: 0.7438691854476929
+epoch: 105  loss: 0.8614374995231628 | train_mae: 0.3406093985349143  train_rmse: 0.42998118137894115
+VAL_MONITOR base_mean_abs=6.375639 geo_mean_abs=0.305702 geo_ratio=0.045932 base_ratio=0.954022 ehign_norm=8.211651 emb_mfe_norm=2.353329 delta_gate_mean=0.001081 gate_phys_mean=0.273497 gate_biattn_mean=0.726545
+OVERFITTING_WARNING gap_rmse= 0.8179942734907211 gap_mae= 0.6084004929421285 gap_pr= 0.2210604136912765
+No improvement in 1 epochs
+epoch: 106  i 0  loss: 1.5507636070251465
+epoch: 106  i 50  loss: 0.9489026665687561
+epoch: 106  i 100  loss: 0.8096325993537903
+epoch: 106  i 150  loss: 0.8607596158981323
+epoch: 106  i 200  loss: 0.5303401350975037
+epoch: 106  i 250  loss: 1.0425193309783936
+epoch: 106  i 300  loss: 0.5739421248435974
+epoch: 106  i 350  loss: 1.2907183170318604
+epoch: 106  i 400  loss: 0.5745569467544556
+epoch: 106  i 450  loss: 0.9430545568466187
+epoch: 106  loss: 0.8719102740287781
+VAL_MONITOR base_mean_abs=6.344176 geo_mean_abs=0.272552 geo_ratio=0.041376 base_ratio=0.958665 ehign_norm=8.166305 emb_mfe_norm=2.410343 delta_gate_mean=0.040021 gate_phys_mean=0.275264 gate_biattn_mean=0.724751
+No improvement in 2 epochs
+epoch: 107  i 0  loss: 0.9328567385673523
+epoch: 107  i 50  loss: 0.7998418807983398
+epoch: 107  i 100  loss: 0.6595081090927124
+epoch: 107  i 150  loss: 0.6311867237091064
+epoch: 107  i 200  loss: 0.6445655226707458
+epoch: 107  i 250  loss: 0.873260498046875
+epoch: 107  i 300  loss: 0.8350042700767517
+epoch: 107  i 350  loss: 0.6381963491439819
+epoch: 107  i 400  loss: 1.3186107873916626
+epoch: 107  i 450  loss: 0.5777726173400879
+epoch: 107  loss: 0.8786255121231079
+VAL_MONITOR base_mean_abs=6.492614 geo_mean_abs=0.316624 geo_ratio=0.046677 base_ratio=0.953311 ehign_norm=8.187380 emb_mfe_norm=2.354644 delta_gate_mean=-0.006556 gate_phys_mean=0.272412 gate_biattn_mean=0.727592
+No improvement in 3 epochs
+epoch: 108  i 0  loss: 0.4497690796852112
+epoch: 108  i 50  loss: 0.7578314542770386
+epoch: 108  i 100  loss: 0.8214478492736816
+epoch: 108  i 150  loss: 0.7313113212585449
+epoch: 108  i 200  loss: 0.6915452480316162
+epoch: 108  i 250  loss: 0.789910614490509
+epoch: 108  i 300  loss: 0.8355298042297363
+epoch: 108  i 350  loss: 0.9037407636642456
+epoch: 108  i 400  loss: 0.9920651912689209
+epoch: 108  i 450  loss: 0.8448609113693237
+epoch: 108  loss: 0.8561205863952637
+VAL_MONITOR base_mean_abs=6.260014 geo_mean_abs=0.273133 geo_ratio=0.041940 base_ratio=0.958043 ehign_norm=8.125305 emb_mfe_norm=2.368545 delta_gate_mean=0.046431 gate_phys_mean=0.276043 gate_biattn_mean=0.723935
+No improvement in 4 epochs
+epoch: 109  i 0  loss: 0.7179204821586609
+epoch: 109  i 50  loss: 0.6705731749534607
+epoch: 109  i 100  loss: 0.9674861431121826
+epoch: 109  i 150  loss: 0.5678384900093079
+epoch: 109  i 200  loss: 0.7831058502197266
+epoch: 109  i 250  loss: 0.9453670978546143
+epoch: 109  i 300  loss: 0.7812123894691467
+epoch: 109  i 350  loss: 0.6569440364837646
+epoch: 109  i 400  loss: 1.0233343839645386
+epoch: 109  i 450  loss: 1.0038599967956543
+epoch: 109  loss: 0.8590506911277771
+VAL_MONITOR base_mean_abs=6.404474 geo_mean_abs=0.283301 geo_ratio=0.042502 base_ratio=0.957511 ehign_norm=8.197094 emb_mfe_norm=2.402318 delta_gate_mean=0.028918 gate_phys_mean=0.271635 gate_biattn_mean=0.728374
+No improvement in 5 epochs
+epoch: 110  i 0  loss: 0.9233964681625366
+epoch: 110  i 50  loss: 0.7527381181716919
+epoch: 110  i 100  loss: 0.7169387340545654
+epoch: 110  i 150  loss: 1.4172946214675903
+epoch: 110  i 200  loss: 0.8399229645729065
+epoch: 110  i 250  loss: 1.3722783327102661
+epoch: 110  i 300  loss: 1.121342658996582
+epoch: 110  i 350  loss: 0.6643853187561035
+epoch: 110  i 400  loss: 1.0266698598861694
+epoch: 110  i 450  loss: 0.7145267724990845
+epoch: 110  loss: 0.8530754446983337 | train_mae: 0.34663414242519003  train_rmse: 0.4396808846215545
+VAL_MONITOR base_mean_abs=6.427344 geo_mean_abs=0.293437 geo_ratio=0.043774 base_ratio=0.956286 ehign_norm=8.146764 emb_mfe_norm=2.385645 delta_gate_mean=-0.043477 gate_phys_mean=0.267312 gate_biattn_mean=0.732679
+OVERFITTING_WARNING gap_rmse= 0.7923318955937815 gap_mae= 0.5957304418679497 gap_pr= 0.2137529228312649
+No improvement in 6 epochs
+epoch: 111  i 0  loss: 1.0209074020385742
+epoch: 111  i 50  loss: 0.7845554351806641
+epoch: 111  i 100  loss: 0.9008238315582275
+epoch: 111  i 150  loss: 0.9756059050559998
+epoch: 111  i 200  loss: 1.409830093383789
+epoch: 111  i 250  loss: 0.7612391114234924
+epoch: 111  i 300  loss: 0.559747576713562
+epoch: 111  i 350  loss: 0.6573863625526428
+epoch: 111  i 400  loss: 0.8860926628112793
+epoch: 111  i 450  loss: 0.6886587142944336
+epoch: 111  loss: 0.8404014110565186
+VAL_MONITOR base_mean_abs=6.504901 geo_mean_abs=0.267944 geo_ratio=0.039683 base_ratio=0.960307 ehign_norm=8.187186 emb_mfe_norm=2.332199 delta_gate_mean=-0.005781 gate_phys_mean=0.269698 gate_biattn_mean=0.730336
+No improvement in 7 epochs
+epoch: 112  i 0  loss: 0.8848539590835571
+epoch: 112  i 50  loss: 0.5566489100456238
+epoch: 112  i 100  loss: 0.9376664757728577
+epoch: 112  i 150  loss: 0.7771595120429993
+epoch: 112  i 200  loss: 0.9557240605354309
+epoch: 112  i 250  loss: 0.8830588459968567
+epoch: 112  i 300  loss: 0.5399449467658997
+epoch: 112  i 350  loss: 0.9825416803359985
+epoch: 112  i 400  loss: 0.5822353959083557
+epoch: 112  i 450  loss: 0.8932493925094604
+epoch: 112  loss: 0.8315790891647339
+VAL_MONITOR base_mean_abs=6.375284 geo_mean_abs=0.262271 geo_ratio=0.039660 base_ratio=0.960316 ehign_norm=8.241811 emb_mfe_norm=2.371816 delta_gate_mean=0.025650 gate_phys_mean=0.262904 gate_biattn_mean=0.737109
+No improvement in 8 epochs
+epoch: 113  i 0  loss: 0.7501267194747925
+epoch: 113  i 50  loss: 0.5345523357391357
+epoch: 113  i 100  loss: 0.6744853258132935
+epoch: 113  i 150  loss: 0.9369221925735474
+epoch: 113  i 200  loss: 0.7299436330795288
+epoch: 113  i 250  loss: 1.1499207019805908
+epoch: 113  i 300  loss: 0.9691557288169861
+epoch: 113  i 350  loss: 0.9169787168502808
+epoch: 113  i 400  loss: 0.6470860242843628
+epoch: 113  i 450  loss: 0.7170256972312927
+epoch: 113  loss: 0.8342194557189941
+VAL_MONITOR base_mean_abs=6.419247 geo_mean_abs=0.274583 geo_ratio=0.041130 base_ratio=0.958869 ehign_norm=8.146759 emb_mfe_norm=2.366514 delta_gate_mean=-0.022093 gate_phys_mean=0.266391 gate_biattn_mean=0.733620
+********save model*********
+epoch: 114  i 0  loss: 0.46042752265930176
+epoch: 114  i 50  loss: 1.4746860265731812
+epoch: 114  i 100  loss: 0.9860230684280396
+epoch: 114  i 150  loss: 0.7521762847900391
+epoch: 114  i 200  loss: 1.0447672605514526
+epoch: 114  i 250  loss: 0.7516502141952515
+epoch: 114  i 300  loss: 0.7754340171813965
+epoch: 114  i 350  loss: 1.0628008842468262
+epoch: 114  i 400  loss: 0.6230144500732422
+epoch: 114  i 450  loss: 1.3373481035232544
+epoch: 114  loss: 0.8284165263175964
+VAL_MONITOR base_mean_abs=6.360369 geo_mean_abs=0.265268 geo_ratio=0.040214 base_ratio=0.959828 ehign_norm=8.157882 emb_mfe_norm=2.393920 delta_gate_mean=0.029951 gate_phys_mean=0.267099 gate_biattn_mean=0.732875
+********save model*********
+epoch: 115  i 0  loss: 0.7023804187774658
+epoch: 115  i 50  loss: 0.8691723346710205
+epoch: 115  i 100  loss: 0.716704249382019
+epoch: 115  i 150  loss: 1.02493155002594
+epoch: 115  i 200  loss: 1.093852162361145
+epoch: 115  i 250  loss: 0.7450283765792847
+epoch: 115  i 300  loss: 0.7600415945053101
+epoch: 115  i 350  loss: 0.6317446231842041
+epoch: 115  i 400  loss: 1.3578710556030273
+epoch: 115  i 450  loss: 0.7858834266662598
+epoch: 115  loss: 0.8224549293518066 | train_mae: 0.34096332719536865  train_rmse: 0.4304425381606567
+VAL_MONITOR base_mean_abs=6.421449 geo_mean_abs=0.280020 geo_ratio=0.041951 base_ratio=0.958017 ehign_norm=8.177980 emb_mfe_norm=2.374969 delta_gate_mean=0.021902 gate_phys_mean=0.266031 gate_biattn_mean=0.734002
+OVERFITTING_WARNING gap_rmse= 0.8324970372081089 gap_mae= 0.6201537624417277 gap_pr= 0.22149210974805666
+No improvement in 1 epochs
+epoch: 116  i 0  loss: 0.7963826060295105
+epoch: 116  i 50  loss: 0.6217800974845886
+epoch: 116  i 100  loss: 0.7526536583900452
+epoch: 116  i 150  loss: 0.8539277911186218
+epoch: 116  i 200  loss: 0.9894501566886902
+epoch: 116  i 250  loss: 0.7094414234161377
+epoch: 116  i 300  loss: 0.6600954532623291
+epoch: 116  i 350  loss: 1.0855507850646973
+epoch: 116  i 400  loss: 1.213714599609375
+epoch: 116  i 450  loss: 1.013378381729126
+epoch: 116  loss: 0.8097615838050842
+VAL_MONITOR base_mean_abs=6.343040 geo_mean_abs=0.263723 geo_ratio=0.040060 base_ratio=0.959952 ehign_norm=8.126215 emb_mfe_norm=2.370627 delta_gate_mean=0.004051 gate_phys_mean=0.263565 gate_biattn_mean=0.736470
+No improvement in 2 epochs
+epoch: 117  i 0  loss: 0.5665305256843567
+epoch: 117  i 50  loss: 1.0376704931259155
+epoch: 117  i 100  loss: 0.6770240664482117
+epoch: 117  i 150  loss: 0.7377499341964722
+epoch: 117  i 200  loss: 1.1894294023513794
+epoch: 117  i 250  loss: 1.0310750007629395
+epoch: 117  i 300  loss: 0.7703759670257568
+epoch: 117  i 350  loss: 0.744718611240387
+epoch: 117  i 400  loss: 0.5357716679573059
+epoch: 117  i 450  loss: 0.8189722299575806
+epoch: 117  loss: 0.8021436929702759
+VAL_MONITOR base_mean_abs=6.430824 geo_mean_abs=0.258538 geo_ratio=0.038736 base_ratio=0.961257 ehign_norm=8.197784 emb_mfe_norm=2.412527 delta_gate_mean=-0.011105 gate_phys_mean=0.263563 gate_biattn_mean=0.736390
+No improvement in 3 epochs
+epoch: 118  i 0  loss: 0.8417208790779114
+epoch: 118  i 50  loss: 0.7406377792358398
+epoch: 118  i 100  loss: 0.6688951849937439
+epoch: 118  i 150  loss: 0.8076432347297668
+epoch: 118  i 200  loss: 0.4902092218399048
+epoch: 118  i 250  loss: 0.646451473236084
+epoch: 118  i 300  loss: 0.6891462802886963
+epoch: 118  i 350  loss: 1.1712902784347534
+epoch: 118  i 400  loss: 0.943905234336853
+epoch: 118  i 450  loss: 0.8781203627586365
+epoch: 118  loss: 0.8056935667991638
+VAL_MONITOR base_mean_abs=6.470739 geo_mean_abs=0.262975 geo_ratio=0.039217 base_ratio=0.960778 ehign_norm=8.204441 emb_mfe_norm=2.353597 delta_gate_mean=0.003909 gate_phys_mean=0.265297 gate_biattn_mean=0.734721
+No improvement in 4 epochs
+epoch: 119  i 0  loss: 0.6809413433074951
+epoch: 119  i 50  loss: 0.806110143661499
+epoch: 119  i 100  loss: 0.9527447819709778
+epoch: 119  i 150  loss: 0.5191071629524231
+epoch: 119  i 200  loss: 0.7998525500297546
+epoch: 119  i 250  loss: 0.4339200556278229
+epoch: 119  i 300  loss: 0.9676223397254944
+epoch: 119  i 350  loss: 0.810153603553772
+epoch: 119  i 400  loss: 1.2697856426239014
+epoch: 119  i 450  loss: 0.6979414224624634
+epoch: 119  loss: 0.7846528887748718
+VAL_MONITOR base_mean_abs=6.360724 geo_mean_abs=0.251369 geo_ratio=0.038137 base_ratio=0.961887 ehign_norm=8.171788 emb_mfe_norm=2.404890 delta_gate_mean=0.017920 gate_phys_mean=0.264407 gate_biattn_mean=0.735556
+No improvement in 5 epochs
+epoch: 120  i 0  loss: 0.7387014627456665
+epoch: 120  i 50  loss: 0.7919421195983887
+epoch: 120  i 100  loss: 1.0441720485687256
+epoch: 120  i 150  loss: 0.9269721508026123
+epoch: 120  i 200  loss: 0.7760016322135925
+epoch: 120  i 250  loss: 0.6703149080276489
+epoch: 120  i 300  loss: 0.77431720495224
+epoch: 120  i 350  loss: 0.7745912075042725
+epoch: 120  i 400  loss: 0.9983124136924744
+epoch: 120  i 450  loss: 0.6787595152854919
+epoch: 120  loss: 0.7772945761680603 | train_mae: 0.3360795372197417  train_rmse: 0.4236505109288547
+VAL_MONITOR base_mean_abs=6.372585 geo_mean_abs=0.257981 geo_ratio=0.039032 base_ratio=0.960946 ehign_norm=8.217413 emb_mfe_norm=2.345375 delta_gate_mean=0.000314 gate_phys_mean=0.266331 gate_biattn_mean=0.733674
+OVERFITTING_WARNING gap_rmse= 0.8155561298855221 gap_mae= 0.6064544226190541 gap_pr= 0.21587775569447087
+No improvement in 6 epochs
+epoch: 121  i 0  loss: 1.012597680091858
+epoch: 121  i 50  loss: 0.6565914750099182
+epoch: 121  i 100  loss: 0.8660894632339478
+epoch: 121  i 150  loss: 0.49697649478912354
+epoch: 121  i 200  loss: 0.9703109264373779
+epoch: 121  i 250  loss: 1.1342360973358154
+epoch: 121  i 300  loss: 0.5466934442520142
+epoch: 121  i 350  loss: 0.5792636871337891
+epoch: 121  i 400  loss: 0.7542398571968079
+epoch: 121  i 450  loss: 0.8630467057228088
+epoch: 121  loss: 0.7826951742172241
+VAL_MONITOR base_mean_abs=6.522656 geo_mean_abs=0.266428 geo_ratio=0.039412 base_ratio=0.960609 ehign_norm=8.195639 emb_mfe_norm=2.325823 delta_gate_mean=-0.004389 gate_phys_mean=0.267631 gate_biattn_mean=0.732386
+No improvement in 7 epochs
+epoch: 122  i 0  loss: 0.787043571472168
+epoch: 122  i 50  loss: 0.7818523645401001
+epoch: 122  i 100  loss: 1.0238115787506104
+epoch: 122  i 150  loss: 0.7298960089683533
+epoch: 122  i 200  loss: 0.6428440809249878
+epoch: 122  i 250  loss: 0.9342504739761353
+epoch: 122  i 300  loss: 0.5437119603157043
+epoch: 122  i 350  loss: 0.48169970512390137
+epoch: 122  i 400  loss: 0.7692326307296753
+epoch: 122  i 450  loss: 1.014062762260437
+epoch: 122  loss: 0.7948821187019348
+VAL_MONITOR base_mean_abs=6.291335 geo_mean_abs=0.283767 geo_ratio=0.043271 base_ratio=0.956747 ehign_norm=8.160573 emb_mfe_norm=2.324365 delta_gate_mean=0.057434 gate_phys_mean=0.269627 gate_biattn_mean=0.730424
+********save model*********
+epoch: 123  i 0  loss: 0.7106081247329712
+epoch: 123  i 50  loss: 0.7365057468414307
+epoch: 123  i 100  loss: 0.5779106020927429
+epoch: 123  i 150  loss: 0.512016773223877
+epoch: 123  i 200  loss: 0.8832259774208069
+epoch: 123  i 250  loss: 0.8289626836776733
+epoch: 123  i 300  loss: 0.6838304996490479
+epoch: 123  i 350  loss: 0.632609486579895
+epoch: 123  i 400  loss: 0.9018175601959229
+epoch: 123  i 450  loss: 0.8688337206840515
+epoch: 123  loss: 0.7812355756759644
+VAL_MONITOR base_mean_abs=6.423722 geo_mean_abs=0.284697 geo_ratio=0.042546 base_ratio=0.957502 ehign_norm=8.164665 emb_mfe_norm=2.329653 delta_gate_mean=0.003861 gate_phys_mean=0.262427 gate_biattn_mean=0.737580
+No improvement in 1 epochs
+epoch: 124  i 0  loss: 0.40017518401145935
+epoch: 124  i 50  loss: 0.6933160424232483
+epoch: 124  i 100  loss: 0.9628406763076782
+epoch: 124  i 150  loss: 0.5845414400100708
+epoch: 124  i 200  loss: 0.700863242149353
+epoch: 124  i 250  loss: 0.5943116545677185
+epoch: 124  i 300  loss: 0.5821783542633057
+epoch: 124  i 350  loss: 0.54168701171875
+epoch: 124  i 400  loss: 0.6526929140090942
+epoch: 124  i 450  loss: 0.9667630791664124
+epoch: 124  loss: 0.7679339647293091
+VAL_MONITOR base_mean_abs=6.385511 geo_mean_abs=0.250031 geo_ratio=0.037806 base_ratio=0.962180 ehign_norm=8.210883 emb_mfe_norm=2.349286 delta_gate_mean=-0.011042 gate_phys_mean=0.266861 gate_biattn_mean=0.733132
+No improvement in 2 epochs
+epoch: 125  i 0  loss: 0.8437913060188293
+epoch: 125  i 50  loss: 0.7996332049369812
+epoch: 125  i 100  loss: 0.6711184978485107
+epoch: 125  i 150  loss: 0.3692699670791626
+epoch: 125  i 200  loss: 0.6590937972068787
+epoch: 125  i 250  loss: 0.3956338167190552
+epoch: 125  i 300  loss: 0.6278505325317383
+epoch: 125  i 350  loss: 0.7279486656188965
+epoch: 125  i 400  loss: 0.8924094438552856
+epoch: 125  i 450  loss: 1.1444711685180664
+epoch: 125  loss: 0.7672266364097595 | train_mae: 0.3345279200446038  train_rmse: 0.4236657242102683
+VAL_MONITOR base_mean_abs=6.325213 geo_mean_abs=0.242405 geo_ratio=0.037065 base_ratio=0.962997 ehign_norm=8.084250 emb_mfe_norm=2.310719 delta_gate_mean=0.051270 gate_phys_mean=0.258137 gate_biattn_mean=0.741859
+OVERFITTING_WARNING gap_rmse= 0.803834711130269 gap_mae= 0.5968648153621641 gap_pr= 0.21393728934783507
+No improvement in 3 epochs
+epoch: 126  i 0  loss: 0.9026108384132385
+epoch: 126  i 50  loss: 0.5270857214927673
+epoch: 126  i 100  loss: 0.913826584815979
+epoch: 126  i 150  loss: 0.8941618204116821
+epoch: 126  i 200  loss: 0.5672597885131836
+epoch: 126  i 250  loss: 1.0096759796142578
+epoch: 126  i 300  loss: 0.8537068963050842
+epoch: 126  i 350  loss: 0.670769453048706
+epoch: 126  i 400  loss: 0.5164061784744263
+epoch: 126  i 450  loss: 0.653556227684021
+epoch: 126  loss: 0.7535473704338074
+VAL_MONITOR base_mean_abs=6.233026 geo_mean_abs=0.272636 geo_ratio=0.042062 base_ratio=0.957981 ehign_norm=8.202830 emb_mfe_norm=2.366792 delta_gate_mean=0.036095 gate_phys_mean=0.266937 gate_biattn_mean=0.733088
+********save model*********
+epoch: 127  i 0  loss: 0.7393132448196411
+epoch: 127  i 50  loss: 0.517189621925354
+epoch: 127  i 100  loss: 0.6897430419921875
+epoch: 127  i 150  loss: 0.6751140356063843
+epoch: 127  i 200  loss: 0.4937775731086731
+epoch: 127  i 250  loss: 0.49276137351989746
+epoch: 127  i 300  loss: 0.7135624289512634
+epoch: 127  i 350  loss: 0.6951161623001099
+epoch: 127  i 400  loss: 1.0284123420715332
+epoch: 127  i 450  loss: 1.0415031909942627
+epoch: 127  loss: 0.7746335864067078
+VAL_MONITOR base_mean_abs=6.388210 geo_mean_abs=0.243142 geo_ratio=0.036835 base_ratio=0.963175 ehign_norm=8.238443 emb_mfe_norm=2.338804 delta_gate_mean=0.005970 gate_phys_mean=0.265001 gate_biattn_mean=0.735041
+No improvement in 1 epochs
+epoch: 128  i 0  loss: 0.5325877666473389
+epoch: 128  i 50  loss: 0.4514552354812622
+epoch: 128  i 100  loss: 0.9720109701156616
+epoch: 128  i 150  loss: 0.8336409330368042
+epoch: 128  i 200  loss: 0.5356109738349915
+epoch: 128  i 250  loss: 0.6276416778564453
+epoch: 128  i 300  loss: 0.6598461866378784
+epoch: 128  i 350  loss: 0.8370175361633301
+epoch: 128  i 400  loss: 0.6792255640029907
+epoch: 128  i 450  loss: 0.7230265140533447
+epoch: 128  loss: 0.7530651688575745
+VAL_MONITOR base_mean_abs=6.532599 geo_mean_abs=0.242363 geo_ratio=0.035905 base_ratio=0.964080 ehign_norm=8.141443 emb_mfe_norm=2.308593 delta_gate_mean=-0.020455 gate_phys_mean=0.256572 gate_biattn_mean=0.743377
+No improvement in 2 epochs
+epoch: 129  i 0  loss: 0.6386670470237732
+epoch: 129  i 50  loss: 0.7346365451812744
+epoch: 129  i 100  loss: 0.5361151099205017
+epoch: 129  i 150  loss: 0.6690999269485474
+epoch: 129  i 200  loss: 0.5527671575546265
+epoch: 129  i 250  loss: 0.7131255865097046
+epoch: 129  i 300  loss: 0.7913748621940613
+epoch: 129  i 350  loss: 0.8724008798599243
+epoch: 129  i 400  loss: 0.7215088605880737
+epoch: 129  i 450  loss: 0.3608456254005432
+epoch: 129  loss: 0.7591875791549683
+VAL_MONITOR base_mean_abs=6.491548 geo_mean_abs=0.260964 geo_ratio=0.038746 base_ratio=0.961239 ehign_norm=8.133990 emb_mfe_norm=2.209873 delta_gate_mean=-0.015802 gate_phys_mean=0.263321 gate_biattn_mean=0.736665
+No improvement in 3 epochs
+epoch: 130  i 0  loss: 0.7598053812980652
+epoch: 130  i 50  loss: 0.40752941370010376
+epoch: 130  i 100  loss: 0.5253480076789856
+epoch: 130  i 150  loss: 0.5875692367553711
+epoch: 130  i 200  loss: 0.6830483675003052
+epoch: 130  i 250  loss: 0.7883965969085693
+epoch: 130  i 300  loss: 0.9853801727294922
+epoch: 130  i 350  loss: 0.8185443878173828
+epoch: 130  i 400  loss: 0.822431206703186
+epoch: 130  i 450  loss: 0.7629468441009521
+epoch: 130  loss: 0.7559817433357239 | train_mae: 0.3350584451844092  train_rmse: 0.42355572248988993
+VAL_MONITOR base_mean_abs=6.394673 geo_mean_abs=0.248140 geo_ratio=0.037503 base_ratio=0.962464 ehign_norm=8.135736 emb_mfe_norm=2.257859 delta_gate_mean=0.011165 gate_phys_mean=0.252572 gate_biattn_mean=0.747443
+OVERFITTING_WARNING gap_rmse= 0.8192995138586733 gap_mae= 0.6097880812527644 gap_pr= 0.21479462429648588
+No improvement in 4 epochs
+epoch: 131  i 0  loss: 0.5121678113937378
+epoch: 131  i 50  loss: 0.6405200362205505
+epoch: 131  i 100  loss: 0.5688307881355286
+epoch: 131  i 150  loss: 0.960494875907898
+epoch: 131  i 200  loss: 0.48856353759765625
+epoch: 131  i 250  loss: 0.8101747035980225
+epoch: 131  i 300  loss: 0.6417461037635803
+epoch: 131  i 350  loss: 0.8742164373397827
+epoch: 131  i 400  loss: 0.757317066192627
+epoch: 131  i 450  loss: 0.5409638285636902
+epoch: 131  loss: 0.7491608262062073
+VAL_MONITOR base_mean_abs=6.369744 geo_mean_abs=0.241515 geo_ratio=0.036692 base_ratio=0.963326 ehign_norm=8.259851 emb_mfe_norm=2.340756 delta_gate_mean=0.038265 gate_phys_mean=0.258589 gate_biattn_mean=0.741433
+No improvement in 5 epochs
+epoch: 132  i 0  loss: 0.6691372990608215
+epoch: 132  i 50  loss: 0.7155389785766602
+epoch: 132  i 100  loss: 0.5677099227905273
+epoch: 132  i 150  loss: 0.7427587509155273
+epoch: 132  i 200  loss: 0.688917338848114
+epoch: 132  i 250  loss: 0.6276261806488037
+epoch: 132  i 300  loss: 0.6332662105560303
+epoch: 132  i 350  loss: 0.923191487789154
+epoch: 132  i 400  loss: 0.9101403951644897
+epoch: 132  i 450  loss: 0.8380194902420044
+epoch: 132  loss: 0.7423526644706726
+VAL_MONITOR base_mean_abs=6.309730 geo_mean_abs=0.238192 geo_ratio=0.036487 base_ratio=0.963512 ehign_norm=8.168764 emb_mfe_norm=2.280316 delta_gate_mean=-0.017021 gate_phys_mean=0.259721 gate_biattn_mean=0.740270
+No improvement in 6 epochs
+epoch: 133  i 0  loss: 0.4835083484649658
+epoch: 133  i 50  loss: 0.9056183099746704
+epoch: 133  i 100  loss: 0.8098980188369751
+epoch: 133  i 150  loss: 0.5711708068847656
+epoch: 133  i 200  loss: 0.7549854516983032
+epoch: 133  i 250  loss: 0.538338303565979
+epoch: 133  i 300  loss: 0.710425078868866
+epoch: 133  i 350  loss: 0.6791358590126038
+epoch: 133  i 400  loss: 0.6989325284957886
+epoch: 133  i 450  loss: 0.8408765196800232
+epoch: 133  loss: 0.7307761311531067
+VAL_MONITOR base_mean_abs=6.440696 geo_mean_abs=0.254841 geo_ratio=0.038176 base_ratio=0.961861 ehign_norm=8.176983 emb_mfe_norm=2.334838 delta_gate_mean=0.002613 gate_phys_mean=0.259972 gate_biattn_mean=0.739995
+No improvement in 7 epochs
+epoch: 134  i 0  loss: 0.7493548393249512
+epoch: 134  i 50  loss: 1.6068323850631714
+epoch: 134  i 100  loss: 0.8720601797103882
+epoch: 134  i 150  loss: 0.6059130430221558
+epoch: 134  i 200  loss: 0.9658162593841553
+epoch: 134  i 250  loss: 0.589370608329773
+epoch: 134  i 300  loss: 0.589238166809082
+epoch: 134  i 350  loss: 0.7742319107055664
+epoch: 134  i 400  loss: 0.615465521812439
+epoch: 134  i 450  loss: 0.7897236943244934
+epoch: 134  loss: 0.7231495976448059
+VAL_MONITOR base_mean_abs=6.475781 geo_mean_abs=0.250848 geo_ratio=0.037451 base_ratio=0.962615 ehign_norm=8.093512 emb_mfe_norm=2.291135 delta_gate_mean=0.005117 gate_phys_mean=0.255147 gate_biattn_mean=0.744869
+No improvement in 8 epochs
+epoch: 135  i 0  loss: 0.5413877367973328
+epoch: 135  i 50  loss: 0.6242617964744568
+epoch: 135  i 100  loss: 0.5867284536361694
+epoch: 135  i 150  loss: 1.0239880084991455
+epoch: 135  i 200  loss: 0.5734145641326904
+epoch: 135  i 250  loss: 0.7609698176383972
+epoch: 135  i 300  loss: 0.7280964255332947
+epoch: 135  i 350  loss: 0.6151823401451111
+epoch: 135  i 400  loss: 1.2699021100997925
+epoch: 135  i 450  loss: 0.7684369087219238
+epoch: 135  loss: 0.7190786600112915 | train_mae: 0.3234376886365365  train_rmse: 0.4101560295725464
+VAL_MONITOR base_mean_abs=6.324716 geo_mean_abs=0.226835 geo_ratio=0.034792 base_ratio=0.965243 ehign_norm=8.185432 emb_mfe_norm=2.323239 delta_gate_mean=0.010904 gate_phys_mean=0.263490 gate_biattn_mean=0.736515
+OVERFITTING_WARNING gap_rmse= 0.8100049212373177 gap_mae= 0.6091924544953564 gap_pr= 0.21363381621321997
+********save model*********
+epoch: 136  i 0  loss: 0.5775226354598999
+epoch: 136  i 50  loss: 0.9246959090232849
+epoch: 136  i 100  loss: 1.2469360828399658
+epoch: 136  i 150  loss: 0.9648263454437256
+epoch: 136  i 200  loss: 0.7642108798027039
+epoch: 136  i 250  loss: 0.8815752267837524
+epoch: 136  i 300  loss: 0.5976864099502563
+epoch: 136  i 350  loss: 0.8092303276062012
+epoch: 136  i 400  loss: 1.429025650024414
+epoch: 136  i 450  loss: 0.47469326853752136
+epoch: 136  loss: 0.7353646159172058
+VAL_MONITOR base_mean_abs=6.371733 geo_mean_abs=0.241042 geo_ratio=0.036629 base_ratio=0.963335 ehign_norm=8.144210 emb_mfe_norm=2.281132 delta_gate_mean=0.024338 gate_phys_mean=0.257189 gate_biattn_mean=0.742818
+No improvement in 1 epochs
+epoch: 137  i 0  loss: 0.5018346309661865
+epoch: 137  i 50  loss: 0.7799453735351562
+epoch: 137  i 100  loss: 0.8050747513771057
+epoch: 137  i 150  loss: 0.6461525559425354
+epoch: 137  i 200  loss: 0.5749568939208984
+epoch: 137  i 250  loss: 1.153036117553711
+epoch: 137  i 300  loss: 0.61139315366745
+epoch: 137  i 350  loss: 0.5561591386795044
+epoch: 137  i 400  loss: 0.6391522884368896
+epoch: 137  i 450  loss: 0.5334314703941345
+epoch: 137  loss: 0.7161106467247009
+VAL_MONITOR base_mean_abs=6.380966 geo_mean_abs=0.220144 geo_ratio=0.033498 base_ratio=0.966575 ehign_norm=8.201199 emb_mfe_norm=2.290013 delta_gate_mean=0.016866 gate_phys_mean=0.261590 gate_biattn_mean=0.738406
+No improvement in 2 epochs
+epoch: 138  i 0  loss: 1.1516895294189453
+epoch: 138  i 50  loss: 0.7967848181724548
+epoch: 138  i 100  loss: 0.6716523766517639
+epoch: 138  i 150  loss: 0.48896610736846924
+epoch: 138  i 200  loss: 0.5580796003341675
+epoch: 138  i 250  loss: 0.42873892188072205
+epoch: 138  i 300  loss: 0.5474333167076111
+epoch: 138  i 350  loss: 1.0261582136154175
+epoch: 138  i 400  loss: 0.6152499914169312
+epoch: 138  i 450  loss: 1.0187543630599976
+epoch: 138  loss: 0.7086981534957886
+VAL_MONITOR base_mean_abs=6.308594 geo_mean_abs=0.228860 geo_ratio=0.035197 base_ratio=0.964773 ehign_norm=8.146081 emb_mfe_norm=2.264614 delta_gate_mean=-0.004108 gate_phys_mean=0.263483 gate_biattn_mean=0.736532
+No improvement in 3 epochs
+epoch: 139  i 0  loss: 0.5644537806510925
+epoch: 139  i 50  loss: 0.7502464056015015
+epoch: 139  i 100  loss: 1.155285120010376
+epoch: 139  i 150  loss: 0.4878119230270386
+epoch: 139  i 200  loss: 0.4933681786060333
+epoch: 139  i 250  loss: 0.6132186055183411
+epoch: 139  i 300  loss: 0.6262062788009644
+epoch: 139  i 350  loss: 0.640286922454834
+epoch: 139  i 400  loss: 0.5452312231063843
+epoch: 139  i 450  loss: 0.6692243218421936
+epoch: 139  loss: 0.7019844651222229
+VAL_MONITOR base_mean_abs=6.403480 geo_mean_abs=0.236748 geo_ratio=0.035813 base_ratio=0.964160 ehign_norm=8.192903 emb_mfe_norm=2.278488 delta_gate_mean=-0.007558 gate_phys_mean=0.262777 gate_biattn_mean=0.737216
+No improvement in 4 epochs
+epoch: 140  i 0  loss: 0.5259488821029663
+epoch: 140  i 50  loss: 1.4859567880630493
+epoch: 140  i 100  loss: 0.7562958002090454
+epoch: 140  i 150  loss: 0.7141215801239014
+epoch: 140  i 200  loss: 0.5563505291938782
+epoch: 140  i 250  loss: 0.7147101759910583
+epoch: 140  i 300  loss: 0.6661702394485474
+epoch: 140  i 350  loss: 0.4862552285194397
+epoch: 140  i 400  loss: 1.009210228919983
+epoch: 140  i 450  loss: 0.2884965240955353
+epoch: 140  loss: 0.7162302136421204 | train_mae: 0.33018421236755086  train_rmse: 0.4173074874106815
+VAL_MONITOR base_mean_abs=6.306179 geo_mean_abs=0.225493 geo_ratio=0.034659 base_ratio=0.965314 ehign_norm=8.159498 emb_mfe_norm=2.267204 delta_gate_mean=0.036578 gate_phys_mean=0.261677 gate_biattn_mean=0.738299
+OVERFITTING_WARNING gap_rmse= 0.8169670526135917 gap_mae= 0.6055325279242909 gap_pr= 0.21972450958854983
+No improvement in 5 epochs
+epoch: 141  i 0  loss: 0.3709161877632141
+epoch: 141  i 50  loss: 0.7689383029937744
+epoch: 141  i 100  loss: 0.6349455118179321
+epoch: 141  i 150  loss: 0.7402779459953308
+epoch: 141  i 200  loss: 0.6485998034477234
+epoch: 141  i 250  loss: 0.6302143335342407
+epoch: 141  i 300  loss: 0.5465865135192871
+epoch: 141  i 350  loss: 0.6738539338111877
+epoch: 141  i 400  loss: 0.9753451347351074
+epoch: 141  i 450  loss: 0.7014296650886536
+epoch: 141  loss: 0.6983640789985657
+VAL_MONITOR base_mean_abs=6.309517 geo_mean_abs=0.250169 geo_ratio=0.038318 base_ratio=0.961701 ehign_norm=8.222348 emb_mfe_norm=2.252598 delta_gate_mean=0.020685 gate_phys_mean=0.263539 gate_biattn_mean=0.736470
+No improvement in 6 epochs
+epoch: 142  i 0  loss: 0.6648399233818054
+epoch: 142  i 50  loss: 0.6643147468566895
+epoch: 142  i 100  loss: 0.6500799655914307
+epoch: 142  i 150  loss: 0.5806446075439453
+epoch: 142  i 200  loss: 0.5487936735153198
+epoch: 142  i 250  loss: 0.4419916272163391
+epoch: 142  i 300  loss: 0.5793424248695374
+epoch: 142  i 350  loss: 0.5525810122489929
+epoch: 142  i 400  loss: 0.7406997680664062
+epoch: 142  i 450  loss: 0.6943750977516174
+epoch: 142  loss: 0.7009108066558838
+VAL_MONITOR base_mean_abs=6.351562 geo_mean_abs=0.222199 geo_ratio=0.033970 base_ratio=0.966016 ehign_norm=8.182029 emb_mfe_norm=2.296136 delta_gate_mean=0.003963 gate_phys_mean=0.260394 gate_biattn_mean=0.739595
+No improvement in 7 epochs
+epoch: 143  i 0  loss: 0.5472337007522583
+epoch: 143  i 50  loss: 0.6122914552688599
+epoch: 143  i 100  loss: 0.45323824882507324
+epoch: 143  i 150  loss: 0.4916245937347412
+epoch: 143  i 200  loss: 0.5146541595458984
+epoch: 143  i 250  loss: 0.4672391712665558
+epoch: 143  i 300  loss: 0.5980974435806274
+epoch: 143  i 350  loss: 0.6649389266967773
+epoch: 143  i 400  loss: 0.8113178014755249
+epoch: 143  i 450  loss: 0.6591235399246216
+epoch: 143  loss: 0.6789458394050598
+VAL_MONITOR base_mean_abs=6.305966 geo_mean_abs=0.214489 geo_ratio=0.033093 base_ratio=0.966912 ehign_norm=8.208769 emb_mfe_norm=2.201044 delta_gate_mean=0.004020 gate_phys_mean=0.261324 gate_biattn_mean=0.738663
+No improvement in 8 epochs
+epoch: 144  i 0  loss: 0.5227867960929871
+epoch: 144  i 50  loss: 0.8738977909088135
+epoch: 144  i 100  loss: 0.4877219498157501
+epoch: 144  i 150  loss: 0.7659770846366882
+epoch: 144  i 200  loss: 0.7099152207374573
+epoch: 144  i 250  loss: 0.6709562540054321
+epoch: 144  i 300  loss: 0.5733508467674255
+epoch: 144  i 350  loss: 0.5322960615158081
+epoch: 144  i 400  loss: 1.018881916999817
+epoch: 144  i 450  loss: 0.7787094712257385
+epoch: 144  loss: 0.695523202419281
+VAL_MONITOR base_mean_abs=6.302983 geo_mean_abs=0.242054 geo_ratio=0.037131 base_ratio=0.962908 ehign_norm=8.172035 emb_mfe_norm=2.259088 delta_gate_mean=0.021056 gate_phys_mean=0.259175 gate_biattn_mean=0.740803
+No improvement in 9 epochs
+epoch: 145  i 0  loss: 0.7542757987976074
+epoch: 145  i 50  loss: 0.5574275255203247
+epoch: 145  i 100  loss: 0.661943256855011
+epoch: 145  i 150  loss: 0.5922009348869324
+epoch: 145  i 200  loss: 0.5536073446273804
+epoch: 145  i 250  loss: 0.5790695548057556
+epoch: 145  i 300  loss: 0.631498396396637
+epoch: 145  i 350  loss: 0.7509345412254333
+epoch: 145  i 400  loss: 0.783679723739624
+epoch: 145  i 450  loss: 0.7223151326179504
+epoch: 145  loss: 0.6930938363075256 | train_mae: 0.32613476618212095  train_rmse: 0.41389954040861865
+VAL_MONITOR base_mean_abs=6.392330 geo_mean_abs=0.200972 geo_ratio=0.030629 base_ratio=0.969336 ehign_norm=8.085773 emb_mfe_norm=2.264876 delta_gate_mean=0.014558 gate_phys_mean=0.255884 gate_biattn_mean=0.744132
+OVERFITTING_WARNING gap_rmse= 0.8133086116628395 gap_mae= 0.6069682445934503 gap_pr= 0.21547476211050676
+No improvement in 10 epochs
+epoch: 146  i 0  loss: 0.5843296647071838
+epoch: 146  i 50  loss: 0.5875844955444336
+epoch: 146  i 100  loss: 0.944950520992279
+epoch: 146  i 150  loss: 0.5829583406448364
+epoch: 146  i 200  loss: 1.139987587928772
+epoch: 146  i 250  loss: 0.7709550857543945
+epoch: 146  i 300  loss: 0.4354233741760254
+epoch: 146  i 350  loss: 0.5753518342971802
+epoch: 146  i 400  loss: 1.2420849800109863
+epoch: 146  i 450  loss: 0.9188762307167053
+epoch: 146  loss: 0.6919865012168884
+VAL_MONITOR base_mean_abs=6.371236 geo_mean_abs=0.237360 geo_ratio=0.036072 base_ratio=0.963912 ehign_norm=8.151757 emb_mfe_norm=2.242374 delta_gate_mean=0.050131 gate_phys_mean=0.254881 gate_biattn_mean=0.745117
+No improvement in 11 epochs
+epoch: 147  i 0  loss: 0.8340181112289429
+epoch: 147  i 50  loss: 0.6418266892433167
+epoch: 147  i 100  loss: 0.5515404343605042
+epoch: 147  i 150  loss: 0.7811485528945923
+epoch: 147  i 200  loss: 0.5978295803070068
+epoch: 147  i 250  loss: 0.7878924608230591
+epoch: 147  i 300  loss: 0.8115488290786743
+epoch: 147  i 350  loss: 0.4584729075431824
+epoch: 147  i 400  loss: 0.5457044243812561
+epoch: 147  i 450  loss: 0.6669567227363586
+epoch: 147  loss: 0.6636593341827393
+VAL_MONITOR base_mean_abs=6.414560 geo_mean_abs=0.219729 geo_ratio=0.033297 base_ratio=0.966681 ehign_norm=8.184918 emb_mfe_norm=2.214419 delta_gate_mean=0.015037 gate_phys_mean=0.252568 gate_biattn_mean=0.747425
+No improvement in 12 epochs
+epoch: 148  i 0  loss: 0.5510028600692749
+epoch: 148  i 50  loss: 0.7661088705062866
+epoch: 148  i 100  loss: 0.43259942531585693
+epoch: 148  i 150  loss: 0.537452220916748
+epoch: 148  i 200  loss: 0.2909984886646271
+epoch: 148  i 250  loss: 0.7370660305023193
+epoch: 148  i 300  loss: 0.7059968709945679
+epoch: 148  i 350  loss: 0.7641419172286987
+epoch: 148  i 400  loss: 0.7150683403015137
+epoch: 148  i 450  loss: 0.5252658128738403
+epoch: 148  loss: 0.6746790409088135
+VAL_MONITOR base_mean_abs=6.301349 geo_mean_abs=0.209144 geo_ratio=0.032251 base_ratio=0.967729 ehign_norm=8.275797 emb_mfe_norm=2.182237 delta_gate_mean=-0.001168 gate_phys_mean=0.254086 gate_biattn_mean=0.745925
+********save model*********
+epoch: 149  i 0  loss: 0.4894312024116516
+epoch: 149  i 50  loss: 0.7043569684028625
+epoch: 149  i 100  loss: 0.40020567178726196
+epoch: 149  i 150  loss: 0.4378577172756195
+epoch: 149  i 200  loss: 0.5313377380371094
+epoch: 149  i 250  loss: 0.6204245090484619
+epoch: 149  i 300  loss: 0.6914159655570984
+epoch: 149  i 350  loss: 0.3589130640029907
+epoch: 149  i 400  loss: 0.6370720863342285
+epoch: 149  i 450  loss: 0.4503061771392822
+epoch: 149  loss: 0.6532188653945923
+VAL_MONITOR base_mean_abs=6.276989 geo_mean_abs=0.222623 geo_ratio=0.034463 base_ratio=0.965545 ehign_norm=8.236899 emb_mfe_norm=2.195400 delta_gate_mean=0.059895 gate_phys_mean=0.254252 gate_biattn_mean=0.745694
+No improvement in 1 epochs
+epoch: 150  i 0  loss: 0.6747900247573853
+epoch: 150  i 50  loss: 0.6682300567626953
+epoch: 150  i 100  loss: 0.858578085899353
+epoch: 150  i 150  loss: 0.6278485059738159
+epoch: 150  i 200  loss: 0.6175093054771423
+epoch: 150  i 250  loss: 0.5138247013092041
+epoch: 150  i 300  loss: 0.6931239366531372
+epoch: 150  i 350  loss: 0.5956785678863525
+epoch: 150  i 400  loss: 0.5479326248168945
+epoch: 150  i 450  loss: 0.5764176845550537
+epoch: 150  loss: 0.6783237457275391 | train_mae: 0.3220403750534771  train_rmse: 0.40665706750629294
+VAL_MONITOR base_mean_abs=6.443466 geo_mean_abs=0.220315 geo_ratio=0.033232 base_ratio=0.966788 ehign_norm=8.212094 emb_mfe_norm=2.223966 delta_gate_mean=-0.005616 gate_phys_mean=0.252488 gate_biattn_mean=0.747550
+OVERFITTING_WARNING gap_rmse= 0.8416762220307913 gap_mae= 0.6205237592155421 gap_pr= 0.21796339494483497
+No improvement in 2 epochs
+epoch: 151  i 0  loss: 0.350522518157959
+epoch: 151  i 50  loss: 0.688420295715332
+epoch: 151  i 100  loss: 0.6092711091041565
+epoch: 151  i 150  loss: 0.6285896897315979
+epoch: 151  i 200  loss: 0.6894032955169678
+epoch: 151  i 250  loss: 0.7258429527282715
+epoch: 151  i 300  loss: 0.6303761005401611
+epoch: 151  i 350  loss: 0.5543103814125061
+epoch: 151  i 400  loss: 0.6795177459716797
+epoch: 151  i 450  loss: 0.8449363708496094
+epoch: 151  loss: 0.6803117990493774
+VAL_MONITOR base_mean_abs=6.401776 geo_mean_abs=0.218279 geo_ratio=0.033119 base_ratio=0.966859 ehign_norm=8.201634 emb_mfe_norm=2.205271 delta_gate_mean=0.001006 gate_phys_mean=0.247929 gate_biattn_mean=0.752051
+No improvement in 3 epochs
+epoch: 152  i 0  loss: 0.4290121793746948
+epoch: 152  i 50  loss: 0.3833257555961609
+epoch: 152  i 100  loss: 0.8485450744628906
+epoch: 152  i 150  loss: 0.6383023858070374
+epoch: 152  i 200  loss: 0.5974713563919067
+epoch: 152  i 250  loss: 0.6395707130432129
+epoch: 152  i 300  loss: 0.5510233640670776
+epoch: 152  i 350  loss: 1.0068020820617676
+epoch: 152  i 400  loss: 0.4472990036010742
+epoch: 152  i 450  loss: 0.4292687177658081
+epoch: 152  loss: 0.6448594927787781
+VAL_MONITOR base_mean_abs=6.367045 geo_mean_abs=0.241928 geo_ratio=0.036756 base_ratio=0.963255 ehign_norm=8.158374 emb_mfe_norm=2.253385 delta_gate_mean=-0.013607 gate_phys_mean=0.255054 gate_biattn_mean=0.744940
+No improvement in 4 epochs
+epoch: 153  i 0  loss: 0.688947319984436
+epoch: 153  i 50  loss: 0.9554374814033508
+epoch: 153  i 100  loss: 0.5819917321205139
+epoch: 153  i 150  loss: 0.5348376631736755
+epoch: 153  i 200  loss: 0.4678860902786255
+epoch: 153  i 250  loss: 0.6084756851196289
+epoch: 153  i 300  loss: 0.5507827997207642
+epoch: 153  i 350  loss: 0.5424307584762573
+epoch: 153  i 400  loss: 0.7533976435661316
+epoch: 153  i 450  loss: 0.885635256767273
+epoch: 153  loss: 0.6529090404510498
+VAL_MONITOR base_mean_abs=6.361861 geo_mean_abs=0.222951 geo_ratio=0.034003 base_ratio=0.965936 ehign_norm=8.072511 emb_mfe_norm=2.296719 delta_gate_mean=-0.010944 gate_phys_mean=0.256445 gate_biattn_mean=0.743528
+No improvement in 5 epochs
+epoch: 154  i 0  loss: 0.7014123797416687
+epoch: 154  i 50  loss: 1.02806556224823
+epoch: 154  i 100  loss: 0.4160405993461609
+epoch: 154  i 150  loss: 0.7879409193992615
+epoch: 154  i 200  loss: 0.5337986946105957
+epoch: 154  i 250  loss: 0.5586457848548889
+epoch: 154  i 300  loss: 0.832395076751709
+epoch: 154  i 350  loss: 1.08426833152771
+epoch: 154  i 400  loss: 0.6189906597137451
+epoch: 154  i 450  loss: 0.3673632740974426
+epoch: 154  loss: 0.6536391973495483
+VAL_MONITOR base_mean_abs=6.334730 geo_mean_abs=0.222963 geo_ratio=0.034138 base_ratio=0.965936 ehign_norm=8.223320 emb_mfe_norm=2.190454 delta_gate_mean=0.003702 gate_phys_mean=0.260922 gate_biattn_mean=0.739089
+No improvement in 6 epochs
+epoch: 155  i 0  loss: 0.49870526790618896
+epoch: 155  i 50  loss: 0.4766372740268707
+epoch: 155  i 100  loss: 0.7500172853469849
+epoch: 155  i 150  loss: 0.41424351930618286
+epoch: 155  i 200  loss: 0.6641519069671631
+epoch: 155  i 250  loss: 0.5360482931137085
+epoch: 155  i 300  loss: 0.5674250721931458
+epoch: 155  i 350  loss: 0.7305944561958313
+epoch: 155  i 400  loss: 0.4722155034542084
+epoch: 155  i 450  loss: 0.5889618992805481
+epoch: 155  loss: 0.6410378217697144 | train_mae: 0.3118511887330587  train_rmse: 0.39431210786346854
+VAL_MONITOR base_mean_abs=6.405114 geo_mean_abs=0.214153 geo_ratio=0.032518 base_ratio=0.967445 ehign_norm=8.239125 emb_mfe_norm=2.257578 delta_gate_mean=0.023102 gate_phys_mean=0.262163 gate_biattn_mean=0.737873
+OVERFITTING_WARNING gap_rmse= 0.8419545823862393 gap_mae= 0.6316505345212784 gap_pr= 0.21645999467017507
+No improvement in 7 epochs
+epoch: 156  i 0  loss: 0.6917096972465515
+epoch: 156  i 50  loss: 0.5188652276992798
+epoch: 156  i 100  loss: 1.019728660583496
+epoch: 156  i 150  loss: 0.49546143412590027
+epoch: 156  i 200  loss: 0.3506958484649658
+epoch: 156  i 250  loss: 0.5126665830612183
+epoch: 156  i 300  loss: 0.5105310678482056
+epoch: 156  i 350  loss: 1.0609482526779175
+epoch: 156  i 400  loss: 0.5728185772895813
+epoch: 156  i 450  loss: 0.8431961536407471
+epoch: 156  loss: 0.6440742015838623
+VAL_MONITOR base_mean_abs=6.420099 geo_mean_abs=0.194480 geo_ratio=0.029540 base_ratio=0.970481 ehign_norm=8.201530 emb_mfe_norm=2.233075 delta_gate_mean=-0.048007 gate_phys_mean=0.264178 gate_biattn_mean=0.735804
+No improvement in 8 epochs
+epoch: 157  i 0  loss: 0.8539350032806396
+epoch: 157  i 50  loss: 0.4676152467727661
+epoch: 157  i 100  loss: 0.5577152967453003
+epoch: 157  i 150  loss: 0.5221351981163025
+epoch: 157  i 200  loss: 0.4713359773159027
+epoch: 157  i 250  loss: 0.4376526474952698
+epoch: 157  i 300  loss: 0.7452880144119263
+epoch: 157  i 350  loss: 0.7400151491165161
+epoch: 157  i 400  loss: 0.7257101535797119
+epoch: 157  i 450  loss: 0.6954419612884521
+epoch: 157  loss: 0.6419445872306824
+VAL_MONITOR base_mean_abs=6.388068 geo_mean_abs=0.196973 geo_ratio=0.030084 base_ratio=0.969922 ehign_norm=8.080983 emb_mfe_norm=2.200393 delta_gate_mean=0.005375 gate_phys_mean=0.260276 gate_biattn_mean=0.739711
+No improvement in 9 epochs
+epoch: 158  i 0  loss: 0.6969965696334839
+epoch: 158  i 50  loss: 0.6243330836296082
+epoch: 158  i 100  loss: 0.7112101316452026
+epoch: 158  i 150  loss: 0.7965572476387024
+epoch: 158  i 200  loss: 0.663485050201416
+epoch: 158  i 250  loss: 0.5588569641113281
+epoch: 158  i 300  loss: 0.44462135434150696
+epoch: 158  i 350  loss: 0.43219810724258423
+epoch: 158  i 400  loss: 0.5815421342849731
+epoch: 158  i 450  loss: 0.4848625957965851
+epoch: 158  loss: 0.6385273933410645
+VAL_MONITOR base_mean_abs=6.328622 geo_mean_abs=0.215914 geo_ratio=0.033190 base_ratio=0.966859 ehign_norm=8.176725 emb_mfe_norm=2.216121 delta_gate_mean=0.031993 gate_phys_mean=0.262422 gate_biattn_mean=0.737562
+No improvement in 10 epochs
+epoch: 159  i 0  loss: 0.726958155632019
+epoch: 159  i 50  loss: 0.5033684372901917
+epoch: 159  i 100  loss: 0.5460710525512695
+epoch: 159  i 150  loss: 0.6792281866073608
+epoch: 159  i 200  loss: 0.44609004259109497
+epoch: 159  i 250  loss: 0.6764461994171143
+epoch: 159  i 300  loss: 0.8174799680709839
+epoch: 159  i 350  loss: 0.7936619520187378
+epoch: 159  i 400  loss: 0.9598444700241089
+epoch: 159  i 450  loss: 0.49279922246932983
+epoch: 159  loss: 0.6425765752792358
+VAL_MONITOR base_mean_abs=6.509943 geo_mean_abs=0.182741 geo_ratio=0.027473 base_ratio=0.972541 ehign_norm=8.185449 emb_mfe_norm=2.171169 delta_gate_mean=-0.001926 gate_phys_mean=0.260773 gate_biattn_mean=0.739240
+No improvement in 11 epochs
+epoch: 160  i 0  loss: 0.579879641532898
+epoch: 160  i 50  loss: 0.6241041421890259
+epoch: 160  i 100  loss: 0.4772073030471802
+epoch: 160  i 150  loss: 0.45536261796951294
+epoch: 160  i 200  loss: 0.3879796266555786
+epoch: 160  i 250  loss: 0.6642857789993286
+epoch: 160  i 300  loss: 0.500033974647522
+epoch: 160  i 350  loss: 0.48708391189575195
+epoch: 160  i 400  loss: 0.4458121955394745
+epoch: 160  i 450  loss: 0.7414452433586121
+epoch: 160  loss: 0.6166637539863586 | train_mae: 0.3076548395412309  train_rmse: 0.3896820657682826
+VAL_MONITOR base_mean_abs=6.364915 geo_mean_abs=0.211601 geo_ratio=0.032306 base_ratio=0.967729 ehign_norm=8.140087 emb_mfe_norm=2.224136 delta_gate_mean=0.012308 gate_phys_mean=0.259304 gate_biattn_mean=0.740669
+OVERFITTING_WARNING gap_rmse= 0.8316600862796888 gap_mae= 0.6207955847483633 gap_pr= 0.21785501352927217
+No improvement in 12 epochs
+epoch: 161  i 0  loss: 0.46428197622299194
+epoch: 161  i 50  loss: 0.7362006902694702
+epoch: 161  i 100  loss: 0.5124861598014832
+epoch: 161  i 150  loss: 0.9814740419387817
+epoch: 161  i 200  loss: 0.6036165356636047
+epoch: 161  i 250  loss: 0.711150586605072
+epoch: 161  i 300  loss: 0.5897899866104126
+epoch: 161  i 350  loss: 0.7500810623168945
+epoch: 161  i 400  loss: 0.4431339502334595
+epoch: 161  i 450  loss: 0.49651628732681274
+epoch: 161  loss: 0.6385189294815063
+VAL_MONITOR base_mean_abs=6.415057 geo_mean_abs=0.197460 geo_ratio=0.030006 base_ratio=0.969940 ehign_norm=8.261589 emb_mfe_norm=2.219624 delta_gate_mean=-0.031908 gate_phys_mean=0.258567 gate_biattn_mean=0.741433
+No improvement in 13 epochs
+epoch: 162  i 0  loss: 0.612810492515564
+epoch: 162  i 50  loss: 0.6241956353187561
+epoch: 162  i 100  loss: 0.5078669190406799
+epoch: 162  i 150  loss: 0.44723257422447205
+epoch: 162  i 200  loss: 0.7053414583206177
+epoch: 162  i 250  loss: 0.41854211688041687
+epoch: 162  i 300  loss: 0.4270888566970825
+epoch: 162  i 350  loss: 0.453766793012619
+epoch: 162  i 400  loss: 1.1902942657470703
+epoch: 162  i 450  loss: 0.6945314407348633
+epoch: 162  loss: 0.6259880065917969
+VAL_MONITOR base_mean_abs=6.431321 geo_mean_abs=0.185592 geo_ratio=0.028227 base_ratio=0.971742 ehign_norm=8.138882 emb_mfe_norm=2.228121 delta_gate_mean=0.011791 gate_phys_mean=0.254876 gate_biattn_mean=0.745135
+No improvement in 14 epochs
+epoch: 163  i 0  loss: 0.502017617225647
+epoch: 163  i 50  loss: 0.714479923248291
+epoch: 163  i 100  loss: 0.6388735771179199
+epoch: 163  i 150  loss: 0.6201783418655396
+epoch: 163  i 200  loss: 0.6771041750907898
+epoch: 163  i 250  loss: 0.4863138198852539
+epoch: 163  i 300  loss: 0.5589414834976196
+epoch: 163  i 350  loss: 0.44018805027008057
+epoch: 163  i 400  loss: 0.5033312439918518
+epoch: 163  i 450  loss: 0.6079398393630981
+epoch: 163  loss: 0.6433472037315369
+VAL_MONITOR base_mean_abs=6.349858 geo_mean_abs=0.192710 geo_ratio=0.029610 base_ratio=0.970384 ehign_norm=8.145849 emb_mfe_norm=2.186398 delta_gate_mean=0.027733 gate_phys_mean=0.254752 gate_biattn_mean=0.745241
+No improvement in 15 epochs
+epoch: 164  i 0  loss: 0.6185598969459534
+epoch: 164  i 50  loss: 0.5889712572097778
+epoch: 164  i 100  loss: 0.6594705581665039
+epoch: 164  i 150  loss: 0.5814960598945618
+epoch: 164  i 200  loss: 0.9082934260368347
+epoch: 164  i 250  loss: 0.6807442903518677
+epoch: 164  i 300  loss: 0.5219151377677917
+epoch: 164  i 350  loss: 0.7088562250137329
+epoch: 164  i 400  loss: 0.497633159160614
+epoch: 164  i 450  loss: 0.6330804824829102
+epoch: 164  loss: 0.6145118474960327
+VAL_MONITOR base_mean_abs=6.389773 geo_mean_abs=0.183791 geo_ratio=0.028084 base_ratio=0.971937 ehign_norm=8.088638 emb_mfe_norm=2.233347 delta_gate_mean=0.004404 gate_phys_mean=0.252739 gate_biattn_mean=0.747292
+No improvement in 16 epochs
+epoch: 165  i 0  loss: 0.6007105708122253
+epoch: 165  i 50  loss: 0.5551996231079102
+epoch: 165  i 100  loss: 0.5738133788108826
+epoch: 165  i 150  loss: 0.6707618832588196
+epoch: 165  i 200  loss: 0.9708009958267212
+epoch: 165  i 250  loss: 0.5032857060432434
+epoch: 165  i 300  loss: 0.6496729254722595
+epoch: 165  i 350  loss: 0.7122901678085327
+epoch: 165  i 400  loss: 0.6402944326400757
+epoch: 165  i 450  loss: 0.36351078748703003
+epoch: 165  loss: 0.5688782334327698 | train_mae: 0.2973319676660356  train_rmse: 0.3759637802430824
+VAL_MONITOR base_mean_abs=6.342756 geo_mean_abs=0.176336 geo_ratio=0.027179 base_ratio=0.972807 ehign_norm=8.206523 emb_mfe_norm=2.210238 delta_gate_mean=0.014122 gate_phys_mean=0.251847 gate_biattn_mean=0.748162
+OVERFITTING_WARNING gap_rmse= 0.8425927153702097 gap_mae= 0.6326241386165927 gap_pr= 0.21533212077605723
+********save model*********
+epoch: 166  i 0  loss: 0.4054495096206665
+epoch: 166  i 50  loss: 0.6306450963020325
+epoch: 166  i 100  loss: 0.3793286383152008
+epoch: 166  i 150  loss: 0.4041493535041809
+epoch: 166  i 200  loss: 0.41132310032844543
+epoch: 166  i 250  loss: 0.42397579550743103
+epoch: 166  i 300  loss: 0.5198630690574646
+epoch: 166  i 350  loss: 0.4631757140159607
+epoch: 166  i 400  loss: 0.5384173393249512
+epoch: 166  i 450  loss: 0.4872712790966034
+epoch: 166  loss: 0.5430750250816345
+VAL_MONITOR base_mean_abs=6.416903 geo_mean_abs=0.185765 geo_ratio=0.028276 base_ratio=0.971733 ehign_norm=8.099091 emb_mfe_norm=2.207732 delta_gate_mean=-0.024546 gate_phys_mean=0.249767 gate_biattn_mean=0.750204
+No improvement in 1 epochs
+epoch: 167  i 0  loss: 0.5714196562767029
+epoch: 167  i 50  loss: 0.49269768595695496
+epoch: 167  i 100  loss: 0.4339456558227539
+epoch: 167  i 150  loss: 0.484199583530426
+epoch: 167  i 200  loss: 0.499514639377594
+epoch: 167  i 250  loss: 0.4187512695789337
+epoch: 167  i 300  loss: 0.5431340932846069
+epoch: 167  i 350  loss: 0.4766242206096649
+epoch: 167  i 400  loss: 0.37973111867904663
+epoch: 167  i 450  loss: 0.5305029153823853
+epoch: 167  loss: 0.5400213599205017
+VAL_MONITOR base_mean_abs=6.359091 geo_mean_abs=0.177261 geo_ratio=0.027257 base_ratio=0.972772 ehign_norm=8.125779 emb_mfe_norm=2.165220 delta_gate_mean=0.025345 gate_phys_mean=0.252623 gate_biattn_mean=0.747390
+No improvement in 2 epochs
+epoch: 168  i 0  loss: 0.6430883407592773
+epoch: 168  i 50  loss: 0.36949431896209717
+epoch: 168  i 100  loss: 0.41995906829833984
+epoch: 168  i 150  loss: 0.4676626920700073
+epoch: 168  i 200  loss: 0.4469648003578186
+epoch: 168  i 250  loss: 0.42899465560913086
+epoch: 168  i 300  loss: 0.4768151044845581
+epoch: 168  i 350  loss: 0.4128122925758362
+epoch: 168  i 400  loss: 0.47301772236824036
+epoch: 168  i 450  loss: 0.6468721628189087
+epoch: 168  loss: 0.5356995463371277
+VAL_MONITOR base_mean_abs=6.381960 geo_mean_abs=0.177023 geo_ratio=0.027122 base_ratio=0.972869 ehign_norm=8.176937 emb_mfe_norm=2.202991 delta_gate_mean=0.015712 gate_phys_mean=0.259757 gate_biattn_mean=0.740217
+No improvement in 3 epochs
+epoch: 169  i 0  loss: 0.598809540271759
+epoch: 169  i 50  loss: 0.527824342250824
+epoch: 169  i 100  loss: 0.8442454934120178
+epoch: 169  i 150  loss: 0.5547005534172058
+epoch: 169  i 200  loss: 0.468223512172699
+epoch: 169  i 250  loss: 0.5860769152641296
+epoch: 169  i 300  loss: 0.5760717391967773
+epoch: 169  i 350  loss: 0.4573138952255249
+epoch: 169  i 400  loss: 0.38771235942840576
+epoch: 169  i 450  loss: 0.47046324610710144
+epoch: 169  loss: 0.5495197772979736
+VAL_MONITOR base_mean_abs=6.355753 geo_mean_abs=0.177231 geo_ratio=0.027272 base_ratio=0.972727 ehign_norm=8.164172 emb_mfe_norm=2.199923 delta_gate_mean=-0.002495 gate_phys_mean=0.259726 gate_biattn_mean=0.740288
+No improvement in 4 epochs
+epoch: 170  i 0  loss: 0.6394956111907959
+epoch: 170  i 50  loss: 0.495724081993103
+epoch: 170  i 100  loss: 0.6873046159744263
+epoch: 170  i 150  loss: 0.4355580508708954
+epoch: 170  i 200  loss: 0.37261196970939636
+epoch: 170  i 250  loss: 0.418483167886734
+epoch: 170  i 300  loss: 0.6567187905311584
+epoch: 170  i 350  loss: 0.5103243589401245
+epoch: 170  i 400  loss: 0.6089369654655457
+epoch: 170  i 450  loss: 0.4705195426940918
+epoch: 170  loss: 0.5271453857421875 | train_mae: 0.2864176690477092  train_rmse: 0.36200045431501604
+VAL_MONITOR base_mean_abs=6.276491 geo_mean_abs=0.174949 geo_ratio=0.027281 base_ratio=0.972665 ehign_norm=8.151139 emb_mfe_norm=2.170266 delta_gate_mean=0.056983 gate_phys_mean=0.257116 gate_biattn_mean=0.742880
+OVERFITTING_WARNING gap_rmse= 0.8555864378087282 gap_mae= 0.6424516696171609 gap_pr= 0.21916028832826429
+********save model*********
+epoch: 171  i 0  loss: 0.4791299104690552
+epoch: 171  i 50  loss: 0.5228071212768555
+epoch: 171  i 100  loss: 0.515917956829071
+epoch: 171  i 150  loss: 0.4755032956600189
+epoch: 171  i 200  loss: 0.5672418475151062
+epoch: 171  i 250  loss: 0.6864245533943176
+epoch: 171  i 300  loss: 0.4085441827774048
+epoch: 171  i 350  loss: 0.42018401622772217
+epoch: 171  i 400  loss: 0.452949583530426
+epoch: 171  i 450  loss: 0.4928326904773712
+epoch: 171  loss: 0.524329662322998
+VAL_MONITOR base_mean_abs=6.395952 geo_mean_abs=0.181416 geo_ratio=0.027729 base_ratio=0.972266 ehign_norm=8.266758 emb_mfe_norm=2.144446 delta_gate_mean=0.016276 gate_phys_mean=0.259615 gate_biattn_mean=0.740376
+No improvement in 1 epochs
+epoch: 172  i 0  loss: 0.4615357518196106
+epoch: 172  i 50  loss: 0.47623759508132935
+epoch: 172  i 100  loss: 0.3539372980594635
+epoch: 172  i 150  loss: 0.393481582403183
+epoch: 172  i 200  loss: 0.7685805559158325
+epoch: 172  i 250  loss: 0.6763641238212585
+epoch: 172  i 300  loss: 0.5864763259887695
+epoch: 172  i 350  loss: 0.5563253164291382
+epoch: 172  i 400  loss: 0.6281765103340149
+epoch: 172  i 450  loss: 0.4883738160133362
+epoch: 172  loss: 0.5321288108825684
+VAL_MONITOR base_mean_abs=6.336222 geo_mean_abs=0.187562 geo_ratio=0.028889 base_ratio=0.971112 ehign_norm=8.196442 emb_mfe_norm=2.176147 delta_gate_mean=0.002607 gate_phys_mean=0.252504 gate_biattn_mean=0.747470
+No improvement in 2 epochs
+epoch: 173  i 0  loss: 0.4025483727455139
+epoch: 173  i 50  loss: 0.6856604814529419
+epoch: 173  i 100  loss: 0.328893780708313
+epoch: 173  i 150  loss: 0.5156009793281555
+epoch: 173  i 200  loss: 0.5411202907562256
+epoch: 173  i 250  loss: 0.3592028021812439
+epoch: 173  i 300  loss: 0.5873066186904907
+epoch: 173  i 350  loss: 0.4037870466709137
+epoch: 173  i 400  loss: 0.3014398515224457
+epoch: 173  i 450  loss: 0.5312706828117371
+epoch: 173  loss: 0.5170888900756836
+VAL_MONITOR base_mean_abs=6.312500 geo_mean_abs=0.178420 geo_ratio=0.027599 base_ratio=0.972452 ehign_norm=8.148443 emb_mfe_norm=2.190234 delta_gate_mean=-0.018056 gate_phys_mean=0.250701 gate_biattn_mean=0.749343
+********save model*********
+epoch: 174  i 0  loss: 0.4795023202896118
+epoch: 174  i 50  loss: 0.5184159278869629
+epoch: 174  i 100  loss: 0.5770140886306763
+epoch: 174  i 150  loss: 0.4718033969402313
+epoch: 174  i 200  loss: 0.4404107630252838
+epoch: 174  i 250  loss: 0.45915281772613525
+epoch: 174  i 300  loss: 0.8996831178665161
+epoch: 174  i 350  loss: 0.5696077942848206
+epoch: 174  i 400  loss: 0.5997649431228638
+epoch: 174  i 450  loss: 0.582095742225647
+epoch: 174  loss: 0.5222692489624023
+VAL_MONITOR base_mean_abs=6.316406 geo_mean_abs=0.167740 geo_ratio=0.026002 base_ratio=0.973997 ehign_norm=8.234190 emb_mfe_norm=2.181668 delta_gate_mean=0.009969 gate_phys_mean=0.258028 gate_biattn_mean=0.742001
+********save model*********
+epoch: 175  i 0  loss: 0.5178576707839966
+epoch: 175  i 50  loss: 0.4077332615852356
+epoch: 175  i 100  loss: 0.4052463471889496
+epoch: 175  i 150  loss: 0.5559082627296448
+epoch: 175  i 200  loss: 0.44986143708229065
+epoch: 175  i 250  loss: 0.6103335618972778
+epoch: 175  i 300  loss: 0.4460585117340088
+epoch: 175  i 350  loss: 0.6775633096694946
+epoch: 175  i 400  loss: 0.4549911618232727
+epoch: 175  i 450  loss: 0.9110120534896851
+epoch: 175  loss: 0.5124449133872986 | train_mae: 0.2816598618618485  train_rmse: 0.35543384545053913
+VAL_MONITOR base_mean_abs=6.333949 geo_mean_abs=0.176048 geo_ratio=0.027196 base_ratio=0.972781 ehign_norm=8.233394 emb_mfe_norm=2.169099 delta_gate_mean=0.034112 gate_phys_mean=0.259735 gate_biattn_mean=0.740261
+OVERFITTING_WARNING gap_rmse= 0.8686951581591568 gap_mae= 0.6479902799821979 gap_pr= 0.22086118600430105
+No improvement in 1 epochs
+epoch: 176  i 0  loss: 0.3939904570579529
+epoch: 176  i 50  loss: 0.28970691561698914
+epoch: 176  i 100  loss: 0.490658164024353
+epoch: 176  i 150  loss: 0.4485790431499481
+epoch: 176  i 200  loss: 0.5236401557922363
+epoch: 176  i 250  loss: 0.35806941986083984
+epoch: 176  i 300  loss: 0.7863289713859558
+epoch: 176  i 350  loss: 0.4992241859436035
+epoch: 176  i 400  loss: 0.3604431450366974
+epoch: 176  i 450  loss: 0.8501615524291992
+epoch: 176  loss: 0.5151809453964233
+VAL_MONITOR base_mean_abs=6.322940 geo_mean_abs=0.180084 geo_ratio=0.027827 base_ratio=0.972221 ehign_norm=8.205735 emb_mfe_norm=2.200345 delta_gate_mean=0.019374 gate_phys_mean=0.258876 gate_biattn_mean=0.741167
+No improvement in 2 epochs
+epoch: 177  i 0  loss: 0.5086745023727417
+epoch: 177  i 50  loss: 1.1249639987945557
+epoch: 177  i 100  loss: 0.4051234722137451
+epoch: 177  i 150  loss: 0.4386240839958191
+epoch: 177  i 200  loss: 0.5312281847000122
+epoch: 177  i 250  loss: 0.5864149332046509
+epoch: 177  i 300  loss: 0.3473861813545227
+epoch: 177  i 350  loss: 0.8216897249221802
+epoch: 177  i 400  loss: 0.5945865511894226
+epoch: 177  i 450  loss: 0.7115445733070374
+epoch: 177  loss: 0.5117204189300537
+VAL_MONITOR base_mean_abs=6.323580 geo_mean_abs=0.166887 geo_ratio=0.025836 base_ratio=0.974112 ehign_norm=8.218930 emb_mfe_norm=2.135936 delta_gate_mean=0.027877 gate_phys_mean=0.261290 gate_biattn_mean=0.738707
+No improvement in 3 epochs
+epoch: 178  i 0  loss: 1.2033700942993164
+epoch: 178  i 50  loss: 0.5758084058761597
+epoch: 178  i 100  loss: 0.4117822051048279
+epoch: 178  i 150  loss: 0.40179118514060974
+epoch: 178  i 200  loss: 0.3367261588573456
+epoch: 178  i 250  loss: 0.4729917645454407
+epoch: 178  i 300  loss: 0.39905259013175964
+epoch: 178  i 350  loss: 0.5012443661689758
+epoch: 178  i 400  loss: 0.47385716438293457
+epoch: 178  i 450  loss: 0.5447283983230591
+epoch: 178  loss: 0.5048047304153442
+VAL_MONITOR base_mean_abs=6.413494 geo_mean_abs=0.157969 geo_ratio=0.024155 base_ratio=0.975817 ehign_norm=8.285276 emb_mfe_norm=2.175227 delta_gate_mean=-0.011185 gate_phys_mean=0.256823 gate_biattn_mean=0.743173
+No improvement in 4 epochs
+epoch: 179  i 0  loss: 0.7557445168495178
+epoch: 179  i 50  loss: 0.7036323547363281
+epoch: 179  i 100  loss: 0.7880001068115234
+epoch: 179  i 150  loss: 0.7008405327796936
+epoch: 179  i 200  loss: 0.5127972364425659
+epoch: 179  i 250  loss: 0.4667280316352844
+epoch: 179  i 300  loss: 0.4089411497116089
+epoch: 179  i 350  loss: 0.5730180144309998
+epoch: 179  i 400  loss: 0.42912721633911133
+epoch: 179  i 450  loss: 0.3976767361164093
+epoch: 179  loss: 0.5165639519691467
+VAL_MONITOR base_mean_abs=6.362855 geo_mean_abs=0.168056 geo_ratio=0.025863 base_ratio=0.974086 ehign_norm=8.274512 emb_mfe_norm=2.158465 delta_gate_mean=0.022395 gate_phys_mean=0.251079 gate_biattn_mean=0.748935
+No improvement in 5 epochs
+epoch: 180  i 0  loss: 0.4313887357711792
+epoch: 180  i 50  loss: 0.469220906496048
+epoch: 180  i 100  loss: 0.587198793888092
+epoch: 180  i 150  loss: 0.45507895946502686
+epoch: 180  i 200  loss: 0.578218936920166
+epoch: 180  i 250  loss: 0.8767337799072266
+epoch: 180  i 300  loss: 0.41443201899528503
+epoch: 180  i 350  loss: 0.2675211429595947
+epoch: 180  i 400  loss: 0.7433748841285706
+epoch: 180  i 450  loss: 0.40846604108810425
+epoch: 180  loss: 0.5197588205337524 | train_mae: 0.28518987787621364  train_rmse: 0.3611226145213567
+VAL_MONITOR base_mean_abs=6.332031 geo_mean_abs=0.168845 geo_ratio=0.026106 base_ratio=0.973881 ehign_norm=8.258691 emb_mfe_norm=2.147341 delta_gate_mean=0.010167 gate_phys_mean=0.258241 gate_biattn_mean=0.741779
+OVERFITTING_WARNING gap_rmse= 0.8539732860054383 gap_mae= 0.6393108474049429 gap_pr= 0.21885060616845453
+No improvement in 6 epochs
+epoch: 181  i 0  loss: 0.5241122841835022
+epoch: 181  i 50  loss: 0.5638196468353271
+epoch: 181  i 100  loss: 0.6214573383331299
+epoch: 181  i 150  loss: 0.48263800144195557
+epoch: 181  i 200  loss: 0.41503778100013733
+epoch: 181  i 250  loss: 0.5543600916862488
+epoch: 181  i 300  loss: 0.5331487059593201
+epoch: 181  i 350  loss: 0.3951897621154785
+epoch: 181  i 400  loss: 0.3889983594417572
+epoch: 181  i 450  loss: 0.5157484412193298
+epoch: 181  loss: 0.506595253944397
+VAL_MONITOR base_mean_abs=6.365767 geo_mean_abs=0.179179 geo_ratio=0.027535 base_ratio=0.972550 ehign_norm=8.312132 emb_mfe_norm=2.134476 delta_gate_mean=-0.007875 gate_phys_mean=0.260591 gate_biattn_mean=0.739426
+No improvement in 7 epochs
+epoch: 182  i 0  loss: 0.2874179482460022
+epoch: 182  i 50  loss: 0.4058879017829895
+epoch: 182  i 100  loss: 0.42839449644088745
+epoch: 182  i 150  loss: 0.5203309059143066
+epoch: 182  i 200  loss: 0.41949373483657837
+epoch: 182  i 250  loss: 0.44649022817611694
+epoch: 182  i 300  loss: 0.6147791743278503
+epoch: 182  i 350  loss: 0.36379584670066833
+epoch: 182  i 400  loss: 0.5018547773361206
+epoch: 182  i 450  loss: 0.4780092239379883
+epoch: 182  loss: 0.513672411441803
+VAL_MONITOR base_mean_abs=6.333381 geo_mean_abs=0.156350 geo_ratio=0.024231 base_ratio=0.975826 ehign_norm=8.225195 emb_mfe_norm=2.131144 delta_gate_mean=0.014329 gate_phys_mean=0.261346 gate_biattn_mean=0.738627
+No improvement in 8 epochs
+epoch: 183  i 0  loss: 0.5154513716697693
+epoch: 183  i 50  loss: 0.4892250895500183
+epoch: 183  i 100  loss: 0.539132833480835
+epoch: 183  i 150  loss: 0.2962099015712738
+epoch: 183  i 200  loss: 0.5263904929161072
+epoch: 183  i 250  loss: 0.4319568872451782
+epoch: 183  i 300  loss: 0.43608176708221436
+epoch: 183  i 350  loss: 0.44403189420700073
+epoch: 183  i 400  loss: 0.7067070007324219
+epoch: 183  i 450  loss: 0.583751916885376
+epoch: 183  loss: 0.48924481868743896
+VAL_MONITOR base_mean_abs=6.332173 geo_mean_abs=0.175357 geo_ratio=0.027049 base_ratio=0.972923 ehign_norm=8.276024 emb_mfe_norm=2.186889 delta_gate_mean=-0.013998 gate_phys_mean=0.258651 gate_biattn_mean=0.741353
+No improvement in 9 epochs
+epoch: 184  i 0  loss: 0.5131409168243408
+epoch: 184  i 50  loss: 0.4984188675880432
+epoch: 184  i 100  loss: 0.45140740275382996
+epoch: 184  i 150  loss: 0.3874150514602661
+epoch: 184  i 200  loss: 0.380717396736145
+epoch: 184  i 250  loss: 0.33696019649505615
+epoch: 184  i 300  loss: 0.5175678133964539
+epoch: 184  i 350  loss: 0.3587343096733093
+epoch: 184  i 400  loss: 0.5053424835205078
+epoch: 184  i 450  loss: 0.5745643377304077
+epoch: 184  loss: 0.49960586428642273
+VAL_MONITOR base_mean_abs=6.416832 geo_mean_abs=0.162681 geo_ratio=0.024849 base_ratio=0.975222 ehign_norm=8.251118 emb_mfe_norm=2.191076 delta_gate_mean=-0.003224 gate_phys_mean=0.262356 gate_biattn_mean=0.737678
+No improvement in 10 epochs
+epoch: 185  i 0  loss: 0.2340259850025177
+epoch: 185  i 50  loss: 0.3630492389202118
+epoch: 185  i 100  loss: 0.43420618772506714
+epoch: 185  i 150  loss: 0.30974477529525757
+epoch: 185  i 200  loss: 0.2639182507991791
+epoch: 185  i 250  loss: 0.44231802225112915
+epoch: 185  i 300  loss: 0.4633006155490875
+epoch: 185  i 350  loss: 0.3183296322822571
+epoch: 185  i 400  loss: 0.38986286520957947
+epoch: 185  i 450  loss: 0.29174119234085083
+epoch: 185  loss: 0.5032081007957458 | train_mae: 0.28333168088578853  train_rmse: 0.3567119372294194
+VAL_MONITOR base_mean_abs=6.337784 geo_mean_abs=0.147647 geo_ratio=0.022867 base_ratio=0.977113 ehign_norm=8.261677 emb_mfe_norm=2.153854 delta_gate_mean=0.000911 gate_phys_mean=0.256028 gate_biattn_mean=0.743928
+OVERFITTING_WARNING gap_rmse= 0.8584911436795533 gap_mae= 0.6394932087633469 gap_pr= 0.2175331895298348
+No improvement in 11 epochs
+epoch: 186  i 0  loss: 0.45541146397590637
+epoch: 186  i 50  loss: 0.48024922609329224
+epoch: 186  i 100  loss: 0.5856447219848633
+epoch: 186  i 150  loss: 0.6309847831726074
+epoch: 186  i 200  loss: 0.5309560894966125
+epoch: 186  i 250  loss: 0.5625913739204407
+epoch: 186  i 300  loss: 0.39336225390434265
+epoch: 186  i 350  loss: 0.6285173892974854
+epoch: 186  i 400  loss: 0.49451470375061035
+epoch: 186  i 450  loss: 0.657629132270813
+epoch: 186  loss: 0.4976547360420227
+VAL_MONITOR base_mean_abs=6.409304 geo_mean_abs=0.170389 geo_ratio=0.026026 base_ratio=0.974032 ehign_norm=8.231092 emb_mfe_norm=2.138154 delta_gate_mean=-0.011798 gate_phys_mean=0.257038 gate_biattn_mean=0.742942
+No improvement in 12 epochs
+epoch: 187  i 0  loss: 0.531888484954834
+epoch: 187  i 50  loss: 0.4800454378128052
+epoch: 187  i 100  loss: 0.5229287147521973
+epoch: 187  i 150  loss: 0.6422617435455322
+epoch: 187  i 200  loss: 0.3711518943309784
+epoch: 187  i 250  loss: 0.7380555272102356
+epoch: 187  i 300  loss: 0.45319485664367676
+epoch: 187  i 350  loss: 0.7041927576065063
+epoch: 187  i 400  loss: 0.552349328994751
+epoch: 187  i 450  loss: 0.608802318572998
+epoch: 187  loss: 0.49587100744247437
+VAL_MONITOR base_mean_abs=6.393821 geo_mean_abs=0.168828 geo_ratio=0.025847 base_ratio=0.974174 ehign_norm=8.293547 emb_mfe_norm=2.143952 delta_gate_mean=-0.005778 gate_phys_mean=0.253795 gate_biattn_mean=0.746183
+No improvement in 13 epochs
+epoch: 188  i 0  loss: 0.3894365429878235
+epoch: 188  i 50  loss: 0.43566733598709106
+epoch: 188  i 100  loss: 0.3874032497406006
+epoch: 188  i 150  loss: 0.5838568210601807
+epoch: 188  i 200  loss: 0.4924066662788391
+epoch: 188  i 250  loss: 0.669540286064148
+epoch: 188  i 300  loss: 0.4085918366909027
+epoch: 188  i 350  loss: 0.5767706632614136
+epoch: 188  i 400  loss: 0.30299416184425354
+epoch: 188  i 450  loss: 0.6675652861595154
+epoch: 188  loss: 0.5027388334274292
+VAL_MONITOR base_mean_abs=6.315412 geo_mean_abs=0.159151 geo_ratio=0.024693 base_ratio=0.975320 ehign_norm=8.238720 emb_mfe_norm=2.134144 delta_gate_mean=0.003668 gate_phys_mean=0.259000 gate_biattn_mean=0.741025
+No improvement in 14 epochs
+epoch: 189  i 0  loss: 0.44137394428253174
+epoch: 189  i 50  loss: 0.6531245708465576
+epoch: 189  i 100  loss: 0.5185092687606812
+epoch: 189  i 150  loss: 0.3496180772781372
+epoch: 189  i 200  loss: 0.8857822418212891
+epoch: 189  i 250  loss: 0.33516058325767517
+epoch: 189  i 300  loss: 0.6360876560211182
+epoch: 189  i 350  loss: 0.4618648886680603
+epoch: 189  i 400  loss: 0.5397453308105469
+epoch: 189  i 450  loss: 0.4324178695678711
+epoch: 189  loss: 0.4905546009540558
+VAL_MONITOR base_mean_abs=6.432244 geo_mean_abs=0.171672 geo_ratio=0.026093 base_ratio=0.973944 ehign_norm=8.263349 emb_mfe_norm=2.140648 delta_gate_mean=-0.025924 gate_phys_mean=0.259459 gate_biattn_mean=0.740563
+No improvement in 15 epochs
+epoch: 190  i 0  loss: 0.4875549077987671
+epoch: 190  i 50  loss: 0.654055118560791
+epoch: 190  i 100  loss: 0.5776467323303223
+epoch: 190  i 150  loss: 0.5834042429924011
+epoch: 190  i 200  loss: 0.5053579211235046
+epoch: 190  i 250  loss: 0.5155104994773865
+epoch: 190  i 300  loss: 0.38002079725265503
+epoch: 190  i 350  loss: 0.47607749700546265
+epoch: 190  i 400  loss: 0.4571794271469116
+epoch: 190  i 450  loss: 0.4847542643547058
+epoch: 190  loss: 0.49878624081611633 | train_mae: 0.2820051352588498  train_rmse: 0.357174970757671
+VAL_MONITOR base_mean_abs=6.325639 geo_mean_abs=0.162170 geo_ratio=0.025085 base_ratio=0.974849 ehign_norm=8.285870 emb_mfe_norm=2.138022 delta_gate_mean=-0.014190 gate_phys_mean=0.261082 gate_biattn_mean=0.738929
+OVERFITTING_WARNING gap_rmse= 0.8671336837560284 gap_mae= 0.6456492372622309 gap_pr= 0.22205895067424508
+No improvement in 16 epochs
+epoch: 191  i 0  loss: 0.5707510709762573
+epoch: 191  i 50  loss: 0.41278767585754395
+epoch: 191  i 100  loss: 0.6804714202880859
+epoch: 191  i 150  loss: 0.9901624917984009
+epoch: 191  i 200  loss: 0.542120099067688
+epoch: 191  i 250  loss: 0.3609202802181244
+epoch: 191  i 300  loss: 0.4712868630886078
+epoch: 191  i 350  loss: 0.47229480743408203
+epoch: 191  i 400  loss: 0.5783039927482605
+epoch: 191  i 450  loss: 0.5636303424835205
+epoch: 191  loss: 0.4724946916103363
+VAL_MONITOR base_mean_abs=6.380398 geo_mean_abs=0.145732 geo_ratio=0.022430 base_ratio=0.977575 ehign_norm=8.250169 emb_mfe_norm=2.116648 delta_gate_mean=-0.012741 gate_phys_mean=0.255331 gate_biattn_mean=0.744638
+No improvement in 17 epochs
+epoch: 192  i 0  loss: 0.3289589285850525
+epoch: 192  i 50  loss: 0.3971489369869232
+epoch: 192  i 100  loss: 0.39377206563949585
+epoch: 192  i 150  loss: 0.4281425178050995
+epoch: 192  i 200  loss: 0.5962552428245544
+epoch: 192  i 250  loss: 0.41492992639541626
+epoch: 192  i 300  loss: 0.38931480050086975
+epoch: 192  i 350  loss: 0.5114935040473938
+epoch: 192  i 400  loss: 0.5642437934875488
+epoch: 192  i 450  loss: 0.5003649592399597
+epoch: 192  loss: 0.4652417004108429
+VAL_MONITOR base_mean_abs=6.372798 geo_mean_abs=0.152308 geo_ratio=0.023440 base_ratio=0.976545 ehign_norm=8.302236 emb_mfe_norm=2.095850 delta_gate_mean=-0.004139 gate_phys_mean=0.260780 gate_biattn_mean=0.739222
+No improvement in 18 epochs
+epoch: 193  i 0  loss: 0.4372124671936035
+epoch: 193  i 50  loss: 0.3431038558483124
+epoch: 193  i 100  loss: 0.4921112060546875
+epoch: 193  i 150  loss: 0.5608001947402954
+epoch: 193  i 200  loss: 0.49653202295303345
+epoch: 193  i 250  loss: 0.46472233533859253
+epoch: 193  i 300  loss: 0.35631483793258667
+epoch: 193  i 350  loss: 0.5034925937652588
+epoch: 193  i 400  loss: 0.5309498310089111
+epoch: 193  i 450  loss: 0.4014277458190918
+epoch: 193  loss: 0.46130478382110596
+VAL_MONITOR base_mean_abs=6.419815 geo_mean_abs=0.156904 geo_ratio=0.023975 base_ratio=0.976039 ehign_norm=8.252166 emb_mfe_norm=2.085105 delta_gate_mean=0.002902 gate_phys_mean=0.261077 gate_biattn_mean=0.738938
+No improvement in 19 epochs
+epoch: 194  i 0  loss: 0.5685888528823853
+epoch: 194  i 50  loss: 0.4927198588848114
+epoch: 194  i 100  loss: 0.32929185032844543
+epoch: 194  i 150  loss: 0.354337215423584
+epoch: 194  i 200  loss: 0.5064284205436707
+epoch: 194  i 250  loss: 0.47763538360595703
+epoch: 194  i 300  loss: 0.6873071193695068
+epoch: 194  i 350  loss: 0.33365124464035034
+epoch: 194  i 400  loss: 0.39207515120506287
+epoch: 194  i 450  loss: 0.3800245523452759
+epoch: 194  loss: 0.45212048292160034
+VAL_MONITOR base_mean_abs=6.373153 geo_mean_abs=0.151265 geo_ratio=0.023289 base_ratio=0.976731 ehign_norm=8.290765 emb_mfe_norm=2.088537 delta_gate_mean=0.002926 gate_phys_mean=0.263894 gate_biattn_mean=0.736097
+No improvement in 20 epochs
+epoch: 195  i 0  loss: 0.405860960483551
+epoch: 195  i 50  loss: 0.2916482090950012
+epoch: 195  i 100  loss: 0.42144259810447693
+epoch: 195  i 150  loss: 0.47152024507522583
+epoch: 195  i 200  loss: 0.34657782316207886
+epoch: 195  i 250  loss: 0.5927201509475708
+epoch: 195  i 300  loss: 0.33074119687080383
+epoch: 195  i 350  loss: 0.5181165337562561
+epoch: 195  i 400  loss: 0.40673938393592834
+epoch: 195  i 450  loss: 0.4980074167251587
+epoch: 195  loss: 0.4549257159233093 | train_mae: 0.2676270499521372  train_rmse: 0.33698135288128533
+VAL_MONITOR base_mean_abs=6.356037 geo_mean_abs=0.156203 geo_ratio=0.024076 base_ratio=0.975977 ehign_norm=8.290029 emb_mfe_norm=2.121754 delta_gate_mean=-0.011650 gate_phys_mean=0.259599 gate_biattn_mean=0.740421
+OVERFITTING_WARNING gap_rmse= 0.8792283124985292 gap_mae= 0.6513349771428081 gap_pr= 0.22076851091929905
+No improvement in 21 epochs
+epoch: 196  i 0  loss: 0.5656239986419678
+epoch: 196  i 50  loss: 0.38898128271102905
+epoch: 196  i 100  loss: 0.4638981819152832
+epoch: 196  i 150  loss: 0.6382097005844116
+epoch: 196  i 200  loss: 0.21807478368282318
+epoch: 196  i 250  loss: 0.4410727620124817
+epoch: 196  i 300  loss: 0.8801493048667908
+epoch: 196  i 350  loss: 0.32600536942481995
+epoch: 196  i 400  loss: 0.44839373230934143
+epoch: 196  i 450  loss: 0.48343193531036377
+epoch: 196  loss: 0.4600769877433777
+VAL_MONITOR base_mean_abs=6.371165 geo_mean_abs=0.145669 geo_ratio=0.022465 base_ratio=0.977477 ehign_norm=8.328559 emb_mfe_norm=2.100227 delta_gate_mean=0.017234 gate_phys_mean=0.253382 gate_biattn_mean=0.746626
+No improvement in 22 epochs
+epoch: 197  i 0  loss: 0.4468652009963989
+epoch: 197  i 50  loss: 0.6077777147293091
+epoch: 197  i 100  loss: 0.5436250567436218
+epoch: 197  i 150  loss: 0.3530232906341553
+epoch: 197  i 200  loss: 0.6546688079833984
+epoch: 197  i 250  loss: 0.4138479232788086
+epoch: 197  i 300  loss: 0.50367271900177
+epoch: 197  i 350  loss: 0.43207550048828125
+epoch: 197  i 400  loss: 0.5093885064125061
+epoch: 197  i 450  loss: 0.5841948986053467
+epoch: 197  loss: 0.45443135499954224
+VAL_MONITOR base_mean_abs=6.387784 geo_mean_abs=0.144371 geo_ratio=0.022228 base_ratio=0.977761 ehign_norm=8.258187 emb_mfe_norm=2.099398 delta_gate_mean=0.020680 gate_phys_mean=0.262158 gate_biattn_mean=0.737837
+No improvement in 23 epochs
+epoch: 198  i 0  loss: 0.6518007516860962
+epoch: 198  i 50  loss: 0.35752689838409424
+epoch: 198  i 100  loss: 0.5667164325714111
+epoch: 198  i 150  loss: 0.36601537466049194
+epoch: 198  i 200  loss: 0.7042406797409058
+epoch: 198  i 250  loss: 0.3740284740924835
+epoch: 198  i 300  loss: 0.424815833568573
+epoch: 198  i 350  loss: 0.3611016273498535
+epoch: 198  i 400  loss: 0.3468659818172455
+epoch: 198  i 450  loss: 0.7542537450790405
+epoch: 198  loss: 0.44622212648391724
+VAL_MONITOR base_mean_abs=6.363281 geo_mean_abs=0.152127 geo_ratio=0.023473 base_ratio=0.976554 ehign_norm=8.257183 emb_mfe_norm=2.126252 delta_gate_mean=0.026961 gate_phys_mean=0.259921 gate_biattn_mean=0.740119
+No improvement in 24 epochs
+epoch: 199  i 0  loss: 0.40339988470077515
+epoch: 199  i 50  loss: 0.4678022563457489
+epoch: 199  i 100  loss: 0.37092700600624084
+epoch: 199  i 150  loss: 0.3746411204338074
+epoch: 199  i 200  loss: 0.5147832632064819
+epoch: 199  i 250  loss: 0.48524969816207886
+epoch: 199  i 300  loss: 0.3844747841358185
+epoch: 199  i 350  loss: 0.5734939575195312
+epoch: 199  i 400  loss: 0.623918890953064
+epoch: 199  i 450  loss: 0.6103001832962036
+epoch: 199  loss: 0.4475138783454895
+VAL_MONITOR base_mean_abs=6.348082 geo_mean_abs=0.154894 geo_ratio=0.023941 base_ratio=0.976056 ehign_norm=8.267613 emb_mfe_norm=2.100842 delta_gate_mean=-0.011455 gate_phys_mean=0.259240 gate_biattn_mean=0.740749
+No improvement in 25 epochs
+epoch: 200  i 0  loss: 0.5349436402320862
+epoch: 200  i 50  loss: 0.38739851117134094
+epoch: 200  i 100  loss: 0.36834174394607544
+epoch: 200  i 150  loss: 0.691014289855957
+epoch: 200  i 200  loss: 0.5338340401649475
+epoch: 200  i 250  loss: 0.4561968445777893
+epoch: 200  i 300  loss: 0.7612581849098206
+epoch: 200  i 350  loss: 0.2650555968284607
+epoch: 200  i 400  loss: 0.529097855091095
+epoch: 200  i 450  loss: 0.5299991965293884
+epoch: 200  loss: 0.4467644691467285 | train_mae: 0.26666878957529455  train_rmse: 0.33592966834513005
+VAL_MONITOR base_mean_abs=6.345313 geo_mean_abs=0.149093 geo_ratio=0.023082 base_ratio=0.976918 ehign_norm=8.387279 emb_mfe_norm=2.097038 delta_gate_mean=0.002884 gate_phys_mean=0.260356 gate_biattn_mean=0.739648
+OVERFITTING_WARNING gap_rmse= 0.8807760567649898 gap_mae= 0.6535960863180834 gap_pr= 0.21989046871614182
+No improvement in 26 epochs
+epoch: 201  i 0  loss: 0.6385096907615662
+epoch: 201  i 50  loss: 0.4105045795440674
+epoch: 201  i 100  loss: 0.38191962242126465
+epoch: 201  i 150  loss: 0.3179163634777069
+epoch: 201  i 200  loss: 0.44056469202041626
+epoch: 201  i 250  loss: 0.4582178592681885
+epoch: 201  i 300  loss: 0.41125932335853577
+epoch: 201  i 350  loss: 0.5312179327011108
+epoch: 201  i 400  loss: 0.5865987539291382
+epoch: 201  i 450  loss: 0.4182659089565277
+epoch: 201  loss: 0.45149773359298706
+VAL_MONITOR base_mean_abs=6.333310 geo_mean_abs=0.160606 geo_ratio=0.024864 base_ratio=0.975107 ehign_norm=8.304433 emb_mfe_norm=2.099831 delta_gate_mean=0.011411 gate_phys_mean=0.259180 gate_biattn_mean=0.740803
+No improvement in 27 epochs
+epoch: 202  i 0  loss: 0.4289107322692871
+epoch: 202  i 50  loss: 0.31049644947052
+epoch: 202  i 100  loss: 0.3680092692375183
+epoch: 202  i 150  loss: 0.31920963525772095
+epoch: 202  i 200  loss: 0.3081629276275635
+epoch: 202  i 250  loss: 0.5009695291519165
+epoch: 202  i 300  loss: 0.37242504954338074
+epoch: 202  i 350  loss: 0.719323992729187
+epoch: 202  i 400  loss: 0.389549195766449
+epoch: 202  i 450  loss: 0.489183247089386
+epoch: 202  loss: 0.4520644545555115
+VAL_MONITOR base_mean_abs=6.421591 geo_mean_abs=0.151651 geo_ratio=0.023190 base_ratio=0.976838 ehign_norm=8.326276 emb_mfe_norm=2.112166 delta_gate_mean=0.012219 gate_phys_mean=0.262191 gate_biattn_mean=0.737793
+No improvement in 28 epochs
+epoch: 203  i 0  loss: 0.5418359637260437
+epoch: 203  i 50  loss: 0.3582565486431122
+epoch: 203  i 100  loss: 0.39461296796798706
+epoch: 203  i 150  loss: 0.36906906962394714
+epoch: 203  i 200  loss: 0.4219358563423157
+epoch: 203  i 250  loss: 0.3655034303665161
+epoch: 203  i 300  loss: 0.5541199445724487
+epoch: 203  i 350  loss: 0.385009765625
+epoch: 203  i 400  loss: 0.3484036326408386
+epoch: 203  i 450  loss: 0.46879303455352783
+epoch: 203  loss: 0.45118680596351624
+VAL_MONITOR base_mean_abs=6.334162 geo_mean_abs=0.153189 geo_ratio=0.023737 base_ratio=0.976234 ehign_norm=8.355502 emb_mfe_norm=2.105343 delta_gate_mean=0.031412 gate_phys_mean=0.267143 gate_biattn_mean=0.732848
+No improvement in 29 epochs
+epoch: 204  i 0  loss: 0.5306484699249268
+epoch: 204  i 50  loss: 0.26076388359069824
+epoch: 204  i 100  loss: 0.48460853099823
+epoch: 204  i 150  loss: 0.4622010588645935
+epoch: 204  i 200  loss: 0.3887101411819458
+epoch: 204  i 250  loss: 0.2877846956253052
+epoch: 204  i 300  loss: 0.5081589221954346
+epoch: 204  i 350  loss: 0.30645132064819336
+epoch: 204  i 400  loss: 0.39011287689208984
+epoch: 204  i 450  loss: 0.3219464123249054
+epoch: 204  loss: 0.4444975256919861
+VAL_MONITOR base_mean_abs=6.386080 geo_mean_abs=0.153153 geo_ratio=0.023551 base_ratio=0.976447 ehign_norm=8.294302 emb_mfe_norm=2.100637 delta_gate_mean=0.019856 gate_phys_mean=0.266781 gate_biattn_mean=0.733212
+No improvement in 30 epochs
+Early stopping triggered after 30 epochs without improvement.
+wandb: updating run metadata
+wandb: uploading output.log; uploading wandb-summary.json; uploading config.yaml
+wandb: uploading summary
+wandb: 
+wandb: Run summary:
+wandb:    data/atom_coord_abs_max 124.225
+wandb:             data/atoms_max 22509
+wandb:            data/atoms_mean 7012.91699
+wandb:             data/atoms_min 2136
+wandb:         data/dgl_num_edges 23682
+wandb:         data/dgl_num_nodes 4908
+wandb: data/inter_l2p_edges_total 7031
+wandb: data/inter_p2l_edges_total 7031
+wandb:    data/ligand_edges_total 2014
+wandb:      data/ligand_nodes_max 134
+wandb:                       +291 ...
+wandb: 
+wandb:  View run dutiful-night-3 at: https://wandb.ai/wbw2710373515-/DTI_surface_kube/runs/7fz7tv8f
+wandb:  View project at: https://wandb.ai/wbw2710373515-/DTI_surface_kube
+wandb: Synced 5 W&B file(s), 0 media file(s), 0 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20260501_064448-7fz7tv8f/logs

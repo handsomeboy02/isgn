@@ -1,0 +1,33 @@
+expected_samples: 107
+collected_samples: 107
+skipped_samples: 0
+mae: 657.279647
+rmse: 945.991842
+pearson_r: -0.039913
+spearman_r: -0.028073
+target_mean: 6.317944
+target_std: 2.333054
+pred_mean: 470.011381
+pred_std: 828.337669
+pred_std_over_target_std: 355.044418
+signed_err_mean: 463.693437
+signed_err_median: 314.533545
+abs_err_mean: 657.279647
+abs_err_median: 381.425816
+over_predict_frac: 0.700935
+under_predict_frac: 0.299065
+pred_min: -793.402649
+pred_max: 2786.567139
+target_min: 2.070000
+target_max: 11.330000
+top_abs_err_correlations:
+  esm_mean_abs: 0.999997
+  squared_err: 0.938906
+  signed_err: 0.865529
+  pred: 0.865521
+  final_aff_mean: 0.865521
+  esm_corr_mean: 0.865481
+  ligand_atom_count: 0.549862
+  esm_ratio: 0.404746
+  base_ratio: -0.403998
+  esm_hit: 0.374015
